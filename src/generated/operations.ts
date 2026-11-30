@@ -20,6 +20,8 @@ import type {
   BingSerpGetOutput,
   BlueskyProfileGetInput,
   BlueskyProfileGetOutput,
+  CaptchaSolvePostInput,
+  CaptchaSolvePostOutput,
   ChatousCheckSessionGetInput,
   ChatousCheckSessionGetOutput,
   ChatousDequeuePostInput,
@@ -295,6 +297,11 @@ export type Operations = {
     input: BlueskyProfileGetInput,
     options?: CallOptions,
   ) => Promise<BlueskyProfileGetOutput>;
+  /** CAPTCHA Solve — Solve one Turnstile, reCAPTCHA, hCaptcha, FunCaptcha or image CAPTCHA through the configured provider chain and return its token or click coordinates. */
+  'captcha-solve.post': (
+    input: CaptchaSolvePostInput,
+    options?: CallOptions,
+  ) => Promise<CaptchaSolvePostOutput>;
   /** Chatous Check Session — Check whether your Chatous connect.sid session cookie is still accepted. Returns Chatous's own verdict (0 authenticated, 1111 anonymous or expired) so an expired session is reported as data rather than as a failure. */
   'chatous-check-session.get': (
     input: ChatousCheckSessionGetInput,
@@ -931,6 +938,12 @@ export function buildOperations(client: UpAPI): Operations {
     'bluesky-profile.get': (input, options) =>
       client.call<BlueskyProfileGetOutput, BlueskyProfileGetInput>(
         'bluesky-profile.get',
+        input,
+        options,
+      ),
+    'captcha-solve.post': (input, options) =>
+      client.call<CaptchaSolvePostOutput, CaptchaSolvePostInput>(
+        'captcha-solve.post',
         input,
         options,
       ),

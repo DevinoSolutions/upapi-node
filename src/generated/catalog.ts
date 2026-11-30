@@ -35,6 +35,7 @@ export const OPERATION_SLUGS = [
   'bbc-news.get',
   'bing-serp.get',
   'bluesky-profile.get',
+  'captcha-solve.post',
   'chatous-check-session.get',
   'chatous-dequeue.post',
   'chatous-end-chat.post',
@@ -875,6 +876,287 @@ export const OPERATIONS: readonly OperationMeta[] = [
         'labels',
         'fetchedAt',
       ],
+      title: 'Output',
+      type: 'object',
+    },
+  },
+  {
+    slug: 'captcha-solve.post',
+    operationId: 'captcha_solve_post',
+    name: 'CAPTCHA Solve',
+    description:
+      'Solve one Turnstile, reCAPTCHA, hCaptcha, FunCaptcha or image CAPTCHA through the configured provider chain and return its token or click coordinates.',
+    category: 'internal',
+    tags: ['internal', 'captcha'],
+    workerLanguage: 'python',
+    publishTargets: ['upapi'],
+    unitWeight: 1,
+    inputSchema: {
+      properties: {
+        type: {
+          description: "Widget type; the first three are Stealth's own names",
+          enum: [
+            'turnstile',
+            'turnstile_headful',
+            'recaptcha-v2',
+            'recaptcha-v3',
+            'hcaptcha',
+            'funcaptcha',
+            'funcaptcha_vlm',
+            'image',
+          ],
+          title: 'Type',
+          type: 'string',
+        },
+        siteKey: {
+          anyOf: [
+            {
+              minLength: 1,
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'data-sitekey (FunCaptcha: the public key)',
+          title: 'Sitekey',
+        },
+        pageUrl: {
+          anyOf: [
+            {
+              minLength: 1,
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'URL of the page showing the widget',
+          title: 'Pageurl',
+        },
+        action: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'reCAPTCHA v3 action (required) or Turnstile data-action',
+          title: 'Action',
+        },
+        cdata: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'Turnstile data-cdata',
+          title: 'Cdata',
+        },
+        enterprise: {
+          default: false,
+          description: 'reCAPTCHA Enterprise tasks',
+          title: 'Enterprise',
+          type: 'boolean',
+        },
+        invisible: {
+          default: false,
+          description: 'reCAPTCHA v2 without a checkbox',
+          title: 'Invisible',
+          type: 'boolean',
+        },
+        funcaptchaSubdomain: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'Arkose API subdomain when the site uses its own',
+          title: 'Funcaptchasubdomain',
+        },
+        imageBase64: {
+          anyOf: [
+            {
+              minLength: 1,
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=image or funcaptcha_vlm: the PNG/JPEG, base64',
+          title: 'Imagebase64',
+        },
+        instruction: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: the challenge instruction text',
+          title: 'Instruction',
+        },
+        imgWidth: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: image width in px',
+          title: 'Imgwidth',
+        },
+        imgHeight: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: image height in px',
+          title: 'Imgheight',
+        },
+        proxyUrl: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=turnstile_headful: ISP proxy for headful browser',
+          title: 'Proxyurl',
+        },
+        steps: {
+          anyOf: [
+            {
+              items: {
+                additionalProperties: true,
+                type: 'object',
+              },
+              type: 'array',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'type=turnstile_headful: pre-token page interaction steps. Each dict: {"fill": "selector", "value": "text"} or {"click": "selector", "textMatch": "button text"} or {"wait": "turnstile"}',
+          title: 'Steps',
+        },
+      },
+      required: ['type'],
+      title: 'Input',
+      type: 'object',
+    },
+    outputSchema: {
+      properties: {
+        type: {
+          enum: [
+            'turnstile',
+            'turnstile_headful',
+            'recaptcha-v2',
+            'recaptcha-v3',
+            'hcaptcha',
+            'funcaptcha',
+            'funcaptcha_vlm',
+            'image',
+          ],
+          title: 'Type',
+          type: 'string',
+        },
+        token: {
+          default: '',
+          description: 'The response token (type=image: the recognised text)',
+          title: 'Token',
+          type: 'string',
+        },
+        solveMs: {
+          description: 'Time the provider took',
+          title: 'Solvems',
+          type: 'integer',
+        },
+        clickX: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: x coordinate to click',
+          title: 'Clickx',
+        },
+        clickY: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: y coordinate to click',
+          title: 'Clicky',
+        },
+        action: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: button action (submit/right_arrow/left_arrow)',
+          title: 'Action',
+        },
+        reasoning: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=funcaptcha_vlm: VLM reasoning for the choice',
+          title: 'Reasoning',
+        },
+      },
+      required: ['type', 'solveMs'],
       title: 'Output',
       type: 'object',
     },

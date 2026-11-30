@@ -237,6 +237,111 @@ export interface BlueskyProfileGetOutput {
   fetchedAt: string;
 }
 
+// ── captcha-solve.post ──────────────────────────────────────────────────
+
+export interface CaptchaSolvePostInput {
+  /**
+   * Widget type; the first three are Stealth's own names
+   */
+  type:
+    | 'turnstile'
+    | 'turnstile_headful'
+    | 'recaptcha-v2'
+    | 'recaptcha-v3'
+    | 'hcaptcha'
+    | 'funcaptcha'
+    | 'funcaptcha_vlm'
+    | 'image';
+  /**
+   * data-sitekey (FunCaptcha: the public key)
+   */
+  siteKey?: string | null;
+  /**
+   * URL of the page showing the widget
+   */
+  pageUrl?: string | null;
+  /**
+   * reCAPTCHA v3 action (required) or Turnstile data-action
+   */
+  action?: string | null;
+  /**
+   * Turnstile data-cdata
+   */
+  cdata?: string | null;
+  /**
+   * reCAPTCHA Enterprise tasks
+   */
+  enterprise?: boolean;
+  /**
+   * reCAPTCHA v2 without a checkbox
+   */
+  invisible?: boolean;
+  /**
+   * Arkose API subdomain when the site uses its own
+   */
+  funcaptchaSubdomain?: string | null;
+  /**
+   * type=image or funcaptcha_vlm: the PNG/JPEG, base64
+   */
+  imageBase64?: string | null;
+  /**
+   * type=funcaptcha_vlm: the challenge instruction text
+   */
+  instruction?: string | null;
+  /**
+   * type=funcaptcha_vlm: image width in px
+   */
+  imgWidth?: number | null;
+  /**
+   * type=funcaptcha_vlm: image height in px
+   */
+  imgHeight?: number | null;
+  /**
+   * type=turnstile_headful: ISP proxy for headful browser
+   */
+  proxyUrl?: string | null;
+  /**
+   * type=turnstile_headful: pre-token page interaction steps. Each dict: {"fill": "selector", "value": "text"} or {"click": "selector", "textMatch": "button text"} or {"wait": "turnstile"}
+   */
+  steps?: Array<Record<string, unknown>> | null;
+}
+
+export interface CaptchaSolvePostOutput {
+  type:
+    | 'turnstile'
+    | 'turnstile_headful'
+    | 'recaptcha-v2'
+    | 'recaptcha-v3'
+    | 'hcaptcha'
+    | 'funcaptcha'
+    | 'funcaptcha_vlm'
+    | 'image';
+  /**
+   * The response token (type=image: the recognised text)
+   */
+  token?: string;
+  /**
+   * Time the provider took
+   */
+  solveMs: number;
+  /**
+   * type=funcaptcha_vlm: x coordinate to click
+   */
+  clickX?: number | null;
+  /**
+   * type=funcaptcha_vlm: y coordinate to click
+   */
+  clickY?: number | null;
+  /**
+   * type=funcaptcha_vlm: button action (submit/right_arrow/left_arrow)
+   */
+  action?: string | null;
+  /**
+   * type=funcaptcha_vlm: VLM reasoning for the choice
+   */
+  reasoning?: string | null;
+}
+
 // ── chatous-check-session.get ───────────────────────────────────────────
 
 export interface ChatousCheckSessionGetInput {
