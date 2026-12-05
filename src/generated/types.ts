@@ -4340,6 +4340,52 @@ export interface RedditCheckAccountHealthGetInput {
   proxyUrl?: string | null;
 }
 
+export interface RedditCheckAccountHealthGetOutputVerdict {
+  /**
+   * What the platform did. Workers switch on this, never on message text.
+   */
+  blockKind:
+    | 'account_banned'
+    | 'account_suspended'
+    | 'shadow_banned'
+    | 'challenge_required'
+    | 'checkpoint_required'
+    | 'feedback_required'
+    | 'session_expired'
+    | 'rate_limited'
+    | 'spam_filtered'
+    | 'karma_gate'
+    | 'captcha_required'
+    | 'proxy_blocked'
+    | 'network_security'
+    | 'phone_wall'
+    | 'credentials_invalid'
+    | 'provider_down'
+    | 'timeout'
+    | 'unknown'
+    | 'healthy';
+  /**
+   * Whether the same request might succeed later (after cooldown/remint/re-login).
+   */
+  retryable: boolean;
+  /**
+   * Whether the account needs a fresh session (re-login / token refresh).
+   */
+  needsRemint?: boolean;
+  /**
+   * Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).
+   */
+  burnProxy?: boolean;
+  /**
+   * Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).
+   */
+  cooldownSeconds?: number;
+  /**
+   * Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.
+   */
+  retire?: boolean;
+}
+
 export interface RedditCheckAccountHealthGetOutput {
   username: string;
   linkKarma: number;
@@ -4366,6 +4412,10 @@ export interface RedditCheckAccountHealthGetOutput {
   iconUrl: string | null;
   fetchedAt: string;
   elapsedMs: number;
+  /**
+   * Structured health signal. Workers switch on verdict.blockKind, never on message text. Null when status is 'active' with no issues.
+   */
+  verdict?: RedditCheckAccountHealthGetOutputVerdict | null;
 }
 
 // ── reddit-check-comment-visibility.get ─────────────────────────────────

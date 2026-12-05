@@ -15451,6 +15451,74 @@ export const OPERATIONS: readonly OperationMeta[] = [
       type: 'object',
     },
     outputSchema: {
+      $defs: {
+        Verdict: {
+          properties: {
+            blockKind: {
+              description: 'What the platform did. Workers switch on this, never on message text.',
+              enum: [
+                'account_banned',
+                'account_suspended',
+                'shadow_banned',
+                'challenge_required',
+                'checkpoint_required',
+                'feedback_required',
+                'session_expired',
+                'rate_limited',
+                'spam_filtered',
+                'karma_gate',
+                'captcha_required',
+                'proxy_blocked',
+                'network_security',
+                'phone_wall',
+                'credentials_invalid',
+                'provider_down',
+                'timeout',
+                'unknown',
+                'healthy',
+              ],
+              title: 'Blockkind',
+              type: 'string',
+            },
+            retryable: {
+              description:
+                'Whether the same request might succeed later (after cooldown/remint/re-login).',
+              title: 'Retryable',
+              type: 'boolean',
+            },
+            needsRemint: {
+              default: false,
+              description: 'Whether the account needs a fresh session (re-login / token refresh).',
+              title: 'Needsremint',
+              type: 'boolean',
+            },
+            burnProxy: {
+              default: false,
+              description:
+                "Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).",
+              title: 'Burnproxy',
+              type: 'boolean',
+            },
+            cooldownSeconds: {
+              default: 0,
+              description:
+                'Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).',
+              title: 'Cooldownseconds',
+              type: 'integer',
+            },
+            retire: {
+              default: false,
+              description:
+                'Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.',
+              title: 'Retire',
+              type: 'boolean',
+            },
+          },
+          required: ['blockKind', 'retryable'],
+          title: 'Verdict',
+          type: 'object',
+        },
+      },
       properties: {
         username: {
           title: 'Username',
@@ -15535,6 +15603,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
         elapsedMs: {
           title: 'Elapsedms',
           type: 'integer',
+        },
+        verdict: {
+          anyOf: [
+            {
+              $ref: '#/$defs/Verdict',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            "Structured health signal. Workers switch on verdict.blockKind, never on message text. Null when status is 'active' with no issues.",
         },
       },
       required: [
