@@ -251,7 +251,12 @@ export interface CaptchaSolvePostInput {
     | 'hcaptcha'
     | 'funcaptcha'
     | 'funcaptcha_vlm'
-    | 'image';
+    | 'image'
+    | 'datadome_slider'
+    | 'cloudflare_challenge'
+    | 'captchafox'
+    | 'perimeterx'
+    | 'aliyun_slider';
   /**
    * data-sitekey (FunCaptcha: the public key)
    */
@@ -297,7 +302,15 @@ export interface CaptchaSolvePostInput {
    */
   imgHeight?: number | null;
   /**
-   * type=turnstile_headful: ISP proxy for headful browser
+   * type=datadome_slider: the captcha-delivery.com URL
+   */
+  captchaUrl?: string | null;
+  /**
+   * type=datadome_slider: the UA that hit the wall (DataDome checks coherence)
+   */
+  userAgent?: string | null;
+  /**
+   * type=turnstile_headful/datadome_slider/cloudflare_challenge/captchafox/perimeterx: proxy for the solve (IP-bound tokens require the caller's exit)
    */
   proxyUrl?: string | null;
   /**
@@ -315,9 +328,14 @@ export interface CaptchaSolvePostOutput {
     | 'hcaptcha'
     | 'funcaptcha'
     | 'funcaptcha_vlm'
-    | 'image';
+    | 'image'
+    | 'datadome_slider'
+    | 'cloudflare_challenge'
+    | 'captchafox'
+    | 'perimeterx'
+    | 'aliyun_slider';
   /**
-   * The response token (type=image: the recognised text)
+   * The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)
    */
   token?: string;
   /**
@@ -340,6 +358,18 @@ export interface CaptchaSolvePostOutput {
    * type=funcaptcha_vlm: VLM reasoning for the choice
    */
   reasoning?: string | null;
+  /**
+   * type=cloudflare_challenge/perimeterx: cookies earned by the solve ({name, value} list; replay from the same exit IP + userAgent)
+   */
+  cookies?: Array<Record<string, string>> | null;
+  /**
+   * type=cloudflare_challenge: the browser UA that earned the clearance (the caller MUST replay it; cf_clearance is UA-bound)
+   */
+  solveUserAgent?: string | null;
+  /**
+   * type=aliyun_slider: True if the slider was solved
+   */
+  solved?: boolean | null;
 }
 
 // ── chatous-check-session.get ───────────────────────────────────────────

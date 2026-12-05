@@ -297,7 +297,7 @@ export type Operations = {
     input: BlueskyProfileGetInput,
     options?: CallOptions,
   ) => Promise<BlueskyProfileGetOutput>;
-  /** CAPTCHA Solve — Solve one Turnstile, reCAPTCHA, hCaptcha, FunCaptcha or image CAPTCHA through the configured provider chain and return its token or click coordinates. */
+  /** CAPTCHA Solve — Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates. */
   'captcha-solve.post': (
     input: CaptchaSolvePostInput,
     options?: CallOptions,

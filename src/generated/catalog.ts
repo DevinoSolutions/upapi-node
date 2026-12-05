@@ -885,7 +885,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'captcha_solve_post',
     name: 'CAPTCHA Solve',
     description:
-      'Solve one Turnstile, reCAPTCHA, hCaptcha, FunCaptcha or image CAPTCHA through the configured provider chain and return its token or click coordinates.',
+      'Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates.',
     category: 'internal',
     tags: ['internal', 'captcha'],
     workerLanguage: 'python',
@@ -904,6 +904,11 @@ export const OPERATIONS: readonly OperationMeta[] = [
             'funcaptcha',
             'funcaptcha_vlm',
             'image',
+            'datadome_slider',
+            'cloudflare_challenge',
+            'captchafox',
+            'perimeterx',
+            'aliyun_slider',
           ],
           title: 'Type',
           type: 'string',
@@ -1040,6 +1045,34 @@ export const OPERATIONS: readonly OperationMeta[] = [
           description: 'type=funcaptcha_vlm: image height in px',
           title: 'Imgheight',
         },
+        captchaUrl: {
+          anyOf: [
+            {
+              minLength: 1,
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=datadome_slider: the captcha-delivery.com URL',
+          title: 'Captchaurl',
+        },
+        userAgent: {
+          anyOf: [
+            {
+              minLength: 1,
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=datadome_slider: the UA that hit the wall (DataDome checks coherence)',
+          title: 'Useragent',
+        },
         proxyUrl: {
           anyOf: [
             {
@@ -1050,7 +1083,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'type=turnstile_headful: ISP proxy for headful browser',
+          description:
+            "type=turnstile_headful/datadome_slider/cloudflare_challenge/captchafox/perimeterx: proxy for the solve (IP-bound tokens require the caller's exit)",
           title: 'Proxyurl',
         },
         steps: {
@@ -1088,13 +1122,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
             'funcaptcha',
             'funcaptcha_vlm',
             'image',
+            'datadome_slider',
+            'cloudflare_challenge',
+            'captchafox',
+            'perimeterx',
+            'aliyun_slider',
           ],
           title: 'Type',
           type: 'string',
         },
         token: {
           default: '',
-          description: 'The response token (type=image: the recognised text)',
+          description:
+            'The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)',
           title: 'Token',
           type: 'string',
         },
@@ -1154,6 +1194,53 @@ export const OPERATIONS: readonly OperationMeta[] = [
           default: null,
           description: 'type=funcaptcha_vlm: VLM reasoning for the choice',
           title: 'Reasoning',
+        },
+        cookies: {
+          anyOf: [
+            {
+              items: {
+                additionalProperties: {
+                  type: 'string',
+                },
+                type: 'object',
+              },
+              type: 'array',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'type=cloudflare_challenge/perimeterx: cookies earned by the solve ({name, value} list; replay from the same exit IP + userAgent)',
+          title: 'Cookies',
+        },
+        solveUserAgent: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'type=cloudflare_challenge: the browser UA that earned the clearance (the caller MUST replay it; cf_clearance is UA-bound)',
+          title: 'Solveuseragent',
+        },
+        solved: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=aliyun_slider: True if the slider was solved',
+          title: 'Solved',
         },
       },
       required: ['type', 'solveMs'],

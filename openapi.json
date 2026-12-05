@@ -3024,7 +3024,7 @@
       "post": {
         "operationId": "captcha_solve_post",
         "summary": "CAPTCHA Solve",
-        "description": "Solve one Turnstile, reCAPTCHA, hCaptcha, FunCaptcha or image CAPTCHA through the configured provider chain and return its token or click coordinates.",
+        "description": "Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates.",
         "tags": ["internal", "internal", "captcha"],
         "x-upapi-unit-weight": 1,
         "requestBody": {
@@ -3043,7 +3043,12 @@
                       "hcaptcha",
                       "funcaptcha",
                       "funcaptcha_vlm",
-                      "image"
+                      "image",
+                      "datadome_slider",
+                      "cloudflare_challenge",
+                      "captchafox",
+                      "perimeterx",
+                      "aliyun_slider"
                     ],
                     "title": "Type",
                     "type": "string"
@@ -3126,9 +3131,25 @@
                     "type": "integer",
                     "nullable": true
                   },
+                  "captchaUrl": {
+                    "default": null,
+                    "description": "type=datadome_slider: the captcha-delivery.com URL",
+                    "title": "Captchaurl",
+                    "minLength": 1,
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "userAgent": {
+                    "default": null,
+                    "description": "type=datadome_slider: the UA that hit the wall (DataDome checks coherence)",
+                    "title": "Useragent",
+                    "minLength": 1,
+                    "type": "string",
+                    "nullable": true
+                  },
                   "proxyUrl": {
                     "default": null,
-                    "description": "type=turnstile_headful: ISP proxy for headful browser",
+                    "description": "type=turnstile_headful/datadome_slider/cloudflare_challenge/captchafox/perimeterx: proxy for the solve (IP-bound tokens require the caller's exit)",
                     "title": "Proxyurl",
                     "type": "string",
                     "nullable": true
@@ -3168,14 +3189,19 @@
                         "hcaptcha",
                         "funcaptcha",
                         "funcaptcha_vlm",
-                        "image"
+                        "image",
+                        "datadome_slider",
+                        "cloudflare_challenge",
+                        "captchafox",
+                        "perimeterx",
+                        "aliyun_slider"
                       ],
                       "title": "Type",
                       "type": "string"
                     },
                     "token": {
                       "default": "",
-                      "description": "The response token (type=image: the recognised text)",
+                      "description": "The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)",
                       "title": "Token",
                       "type": "string"
                     },
@@ -3210,6 +3236,33 @@
                       "description": "type=funcaptcha_vlm: VLM reasoning for the choice",
                       "title": "Reasoning",
                       "type": "string",
+                      "nullable": true
+                    },
+                    "cookies": {
+                      "default": null,
+                      "description": "type=cloudflare_challenge/perimeterx: cookies earned by the solve ({name, value} list; replay from the same exit IP + userAgent)",
+                      "title": "Cookies",
+                      "items": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "type": "object"
+                      },
+                      "type": "array",
+                      "nullable": true
+                    },
+                    "solveUserAgent": {
+                      "default": null,
+                      "description": "type=cloudflare_challenge: the browser UA that earned the clearance (the caller MUST replay it; cf_clearance is UA-bound)",
+                      "title": "Solveuseragent",
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "solved": {
+                      "default": null,
+                      "description": "type=aliyun_slider: True if the slider was solved",
+                      "title": "Solved",
+                      "type": "boolean",
                       "nullable": true
                     }
                   },
