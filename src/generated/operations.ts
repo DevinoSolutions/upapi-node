@@ -467,7 +467,7 @@ export type Operations = {
     input: FetchMarkdownPostInput,
     options?: CallOptions,
   ) => Promise<FetchMarkdownPostOutput>;
-  /** Check a GitHub Account's Health — Check whether a GitHub token still authenticates and whether its account has been suspended. Returns the account's login/id and a verdict (active / suspended / auth-expired / forbidden). Bring your own GitHub token: it is used for this one call, never stored; sent only to api.github.com. */
+  /** Check a GitHub Account's Health — Check whether a GitHub token still authenticates and whether its account has been suspended. Returns the account's login/id and a verdict (active / suspended / auth-expired / forbidden) plus a typedVerdict for structured switching. Bring your own GitHub token: it is used for this one call, never stored; sent only to api.github.com. */
   'github-account-health.get': (
     input: GithubAccountHealthGetInput,
     options?: CallOptions,

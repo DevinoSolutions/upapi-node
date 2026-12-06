@@ -6170,7 +6170,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'github_account_health_get',
     name: "Check a GitHub Account's Health",
     description:
-      "Check whether a GitHub token still authenticates and whether its account has been suspended. Returns the account's login/id and a verdict (active / suspended / auth-expired / forbidden). Bring your own GitHub token: it is used for this one call, never stored; sent only to api.github.com.",
+      "Check whether a GitHub token still authenticates and whether its account has been suspended. Returns the account's login/id and a verdict (active / suspended / auth-expired / forbidden) plus a typedVerdict for structured switching. Bring your own GitHub token: it is used for this one call, never stored; sent only to api.github.com.",
     category: 'Developer Tools',
     tags: ['github', 'account', 'health', 'auth', 'python'],
     workerLanguage: 'python',
@@ -6274,6 +6274,72 @@ export const OPERATIONS: readonly OperationMeta[] = [
           title: 'RateLimitInfo',
           type: 'object',
         },
+        Verdict: {
+          properties: {
+            blockKind: {
+              description: 'What the platform did. Workers switch on this, never on message text.',
+              enum: [
+                'account_banned',
+                'account_suspended',
+                'shadow_banned',
+                'challenge_required',
+                'checkpoint_required',
+                'feedback_required',
+                'session_expired',
+                'rate_limited',
+                'spam_filtered',
+                'karma_gate',
+                'captcha_required',
+                'proxy_blocked',
+                'network_security',
+                'phone_wall',
+                'credentials_invalid',
+                'provider_down',
+                'timeout',
+                'unknown',
+                'healthy',
+              ],
+              title: 'Blockkind',
+              type: 'string',
+            },
+            retryable: {
+              description:
+                'Whether the same request might succeed later (after cooldown/remint/re-login).',
+              title: 'Retryable',
+              type: 'boolean',
+            },
+            needsRemint: {
+              default: false,
+              description: 'Whether the account needs a fresh session (re-login / token refresh).',
+              title: 'Needsremint',
+              type: 'boolean',
+            },
+            burnProxy: {
+              default: false,
+              description:
+                "Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).",
+              title: 'Burnproxy',
+              type: 'boolean',
+            },
+            cooldownSeconds: {
+              default: 0,
+              description:
+                'Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).',
+              title: 'Cooldownseconds',
+              type: 'integer',
+            },
+            retire: {
+              default: false,
+              description:
+                'Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.',
+              title: 'Retire',
+              type: 'boolean',
+            },
+          },
+          required: ['blockKind', 'retryable'],
+          title: 'Verdict',
+          type: 'object',
+        },
       },
       properties: {
         verdict: {
@@ -6348,6 +6414,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
         checkedAt: {
           title: 'Checkedat',
           type: 'string',
+        },
+        typedVerdict: {
+          anyOf: [
+            {
+              $ref: '#/$defs/Verdict',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            "Structured health signal. Workers switch on typedVerdict.blockKind instead of parsing the verdict string. Null when verdict is 'active'.",
         },
       },
       required: ['verdict', 'checkedAt'],
@@ -12110,6 +12189,74 @@ export const OPERATIONS: readonly OperationMeta[] = [
       type: 'object',
     },
     outputSchema: {
+      $defs: {
+        Verdict: {
+          properties: {
+            blockKind: {
+              description: 'What the platform did. Workers switch on this, never on message text.',
+              enum: [
+                'account_banned',
+                'account_suspended',
+                'shadow_banned',
+                'challenge_required',
+                'checkpoint_required',
+                'feedback_required',
+                'session_expired',
+                'rate_limited',
+                'spam_filtered',
+                'karma_gate',
+                'captcha_required',
+                'proxy_blocked',
+                'network_security',
+                'phone_wall',
+                'credentials_invalid',
+                'provider_down',
+                'timeout',
+                'unknown',
+                'healthy',
+              ],
+              title: 'Blockkind',
+              type: 'string',
+            },
+            retryable: {
+              description:
+                'Whether the same request might succeed later (after cooldown/remint/re-login).',
+              title: 'Retryable',
+              type: 'boolean',
+            },
+            needsRemint: {
+              default: false,
+              description: 'Whether the account needs a fresh session (re-login / token refresh).',
+              title: 'Needsremint',
+              type: 'boolean',
+            },
+            burnProxy: {
+              default: false,
+              description:
+                "Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).",
+              title: 'Burnproxy',
+              type: 'boolean',
+            },
+            cooldownSeconds: {
+              default: 0,
+              description:
+                'Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).',
+              title: 'Cooldownseconds',
+              type: 'integer',
+            },
+            retire: {
+              default: false,
+              description:
+                'Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.',
+              title: 'Retire',
+              type: 'boolean',
+            },
+          },
+          required: ['blockKind', 'retryable'],
+          title: 'Verdict',
+          type: 'object',
+        },
+      },
       properties: {
         success: {
           title: 'Success',
@@ -12162,6 +12309,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
         elapsedMs: {
           title: 'Elapsedms',
           type: 'integer',
+        },
+        verdict: {
+          anyOf: [
+            {
+              $ref: '#/$defs/Verdict',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'Structured health signal. Workers switch on verdict.blockKind, never on message text. Null when the account is active with no issues.',
         },
       },
       required: [
@@ -13525,6 +13685,74 @@ export const OPERATIONS: readonly OperationMeta[] = [
       type: 'object',
     },
     outputSchema: {
+      $defs: {
+        Verdict: {
+          properties: {
+            blockKind: {
+              description: 'What the platform did. Workers switch on this, never on message text.',
+              enum: [
+                'account_banned',
+                'account_suspended',
+                'shadow_banned',
+                'challenge_required',
+                'checkpoint_required',
+                'feedback_required',
+                'session_expired',
+                'rate_limited',
+                'spam_filtered',
+                'karma_gate',
+                'captcha_required',
+                'proxy_blocked',
+                'network_security',
+                'phone_wall',
+                'credentials_invalid',
+                'provider_down',
+                'timeout',
+                'unknown',
+                'healthy',
+              ],
+              title: 'Blockkind',
+              type: 'string',
+            },
+            retryable: {
+              description:
+                'Whether the same request might succeed later (after cooldown/remint/re-login).',
+              title: 'Retryable',
+              type: 'boolean',
+            },
+            needsRemint: {
+              default: false,
+              description: 'Whether the account needs a fresh session (re-login / token refresh).',
+              title: 'Needsremint',
+              type: 'boolean',
+            },
+            burnProxy: {
+              default: false,
+              description:
+                "Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).",
+              title: 'Burnproxy',
+              type: 'boolean',
+            },
+            cooldownSeconds: {
+              default: 0,
+              description:
+                'Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).',
+              title: 'Cooldownseconds',
+              type: 'integer',
+            },
+            retire: {
+              default: false,
+              description:
+                'Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.',
+              title: 'Retire',
+              type: 'boolean',
+            },
+          },
+          required: ['blockKind', 'retryable'],
+          title: 'Verdict',
+          type: 'object',
+        },
+      },
       properties: {
         success: {
           default: false,
@@ -13565,6 +13793,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
           default: 0,
           title: 'Elapsedms',
           type: 'integer',
+        },
+        verdict: {
+          anyOf: [
+            {
+              $ref: '#/$defs/Verdict',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'Structured health signal. Workers switch on verdict.blockKind, never on message text. Null when the session is valid with no issues.',
         },
       },
       title: 'Output',
@@ -17537,6 +17778,74 @@ export const OPERATIONS: readonly OperationMeta[] = [
       type: 'object',
     },
     outputSchema: {
+      $defs: {
+        Verdict: {
+          properties: {
+            blockKind: {
+              description: 'What the platform did. Workers switch on this, never on message text.',
+              enum: [
+                'account_banned',
+                'account_suspended',
+                'shadow_banned',
+                'challenge_required',
+                'checkpoint_required',
+                'feedback_required',
+                'session_expired',
+                'rate_limited',
+                'spam_filtered',
+                'karma_gate',
+                'captcha_required',
+                'proxy_blocked',
+                'network_security',
+                'phone_wall',
+                'credentials_invalid',
+                'provider_down',
+                'timeout',
+                'unknown',
+                'healthy',
+              ],
+              title: 'Blockkind',
+              type: 'string',
+            },
+            retryable: {
+              description:
+                'Whether the same request might succeed later (after cooldown/remint/re-login).',
+              title: 'Retryable',
+              type: 'boolean',
+            },
+            needsRemint: {
+              default: false,
+              description: 'Whether the account needs a fresh session (re-login / token refresh).',
+              title: 'Needsremint',
+              type: 'boolean',
+            },
+            burnProxy: {
+              default: false,
+              description:
+                "Whether the account's pinned exit IP should be burned and re-leased. True only when the platform convicted the IP itself (proxy_blocked), never for account-level penalties (banned, rate_limited).",
+              title: 'Burnproxy',
+              type: 'boolean',
+            },
+            cooldownSeconds: {
+              default: 0,
+              description:
+                'Seconds the caller should wait before retrying this account. 0 means no cooldown (either not retryable, or retry immediately).',
+              title: 'Cooldownseconds',
+              type: 'integer',
+            },
+            retire: {
+              default: false,
+              description:
+                'Whether the account should be permanently retired (banned, suspended). True = the account is terminal and will never recover.',
+              title: 'Retire',
+              type: 'boolean',
+            },
+          },
+          required: ['blockKind', 'retryable'],
+          title: 'Verdict',
+          type: 'object',
+        },
+      },
       properties: {
         success: {
           title: 'Success',
@@ -17601,6 +17910,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
         elapsedMs: {
           title: 'Elapsedms',
           type: 'integer',
+        },
+        verdict: {
+          anyOf: [
+            {
+              $ref: '#/$defs/Verdict',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'Structured health signal. Workers switch on verdict.blockKind, never on message text. Null when the account is active with no issues.',
         },
       },
       required: [
