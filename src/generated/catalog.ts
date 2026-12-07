@@ -909,6 +909,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
             'captchafox',
             'perimeterx',
             'aliyun_slider',
+            'tiktok_slide',
           ],
           title: 'Type',
           type: 'string',
@@ -1127,6 +1128,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
             'captchafox',
             'perimeterx',
             'aliyun_slider',
+            'tiktok_slide',
           ],
           title: 'Type',
           type: 'string',
@@ -1241,6 +1243,19 @@ export const OPERATIONS: readonly OperationMeta[] = [
           default: null,
           description: 'type=aliyun_slider: True if the slider was solved',
           title: 'Solved',
+        },
+        gapX: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description: 'type=tiktok_slide: x pixel offset of the gap',
+          title: 'Gapx',
         },
       },
       required: ['type', 'solveMs'],

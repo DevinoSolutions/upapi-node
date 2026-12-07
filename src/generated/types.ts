@@ -256,7 +256,8 @@ export interface CaptchaSolvePostInput {
     | 'cloudflare_challenge'
     | 'captchafox'
     | 'perimeterx'
-    | 'aliyun_slider';
+    | 'aliyun_slider'
+    | 'tiktok_slide';
   /**
    * data-sitekey (FunCaptcha: the public key)
    */
@@ -333,7 +334,8 @@ export interface CaptchaSolvePostOutput {
     | 'cloudflare_challenge'
     | 'captchafox'
     | 'perimeterx'
-    | 'aliyun_slider';
+    | 'aliyun_slider'
+    | 'tiktok_slide';
   /**
    * The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)
    */
@@ -370,6 +372,10 @@ export interface CaptchaSolvePostOutput {
    * type=aliyun_slider: True if the slider was solved
    */
   solved?: boolean | null;
+  /**
+   * type=tiktok_slide: x pixel offset of the gap
+   */
+  gapX?: number | null;
 }
 
 // ── chatous-check-session.get ───────────────────────────────────────────
