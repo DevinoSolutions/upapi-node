@@ -6210,7 +6210,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.',
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -6508,7 +6508,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.',
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -6687,7 +6687,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.',
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -6895,7 +6895,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.",
           title: 'Proxyurl',
         },
       },
@@ -7155,7 +7156,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.",
           title: 'Proxyurl',
         },
       },
@@ -7425,7 +7427,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.",
           title: 'Proxyurl',
         },
       },
@@ -7735,7 +7738,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.',
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -8068,7 +8071,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -9377,7 +9381,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -9578,7 +9583,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.',
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -9730,7 +9735,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Optional exit to send from (direct otherwise)',
+          description:
+            "Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.",
           title: 'Proxyurl',
         },
       },
@@ -20053,7 +20059,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -20244,7 +20251,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -20690,7 +20698,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21061,7 +21070,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21135,7 +21145,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21330,7 +21341,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21450,7 +21462,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the blob was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21599,7 +21612,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21827,7 +21841,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },
@@ -21898,7 +21913,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.",
           title: 'Proxyurl',
         },
       },

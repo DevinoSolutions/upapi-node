@@ -1816,7 +1816,7 @@ export interface GithubAccountHealthGetInput {
    */
   token: string;
   /**
-   * Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -1950,7 +1950,7 @@ export interface GithubCommentReactionPostInput {
    */
   token: string;
   /**
-   * Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2018,7 +2018,7 @@ export interface GithubIssueCommentPostInput {
    */
   token: string;
   /**
-   * Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2085,7 +2085,7 @@ export interface GithubIssueCommentsGetInput {
    */
   token?: string | null;
   /**
-   * Optional exit to send from (direct otherwise)
+   * Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.
    */
   proxyUrl?: string | null;
 }
@@ -2157,7 +2157,7 @@ export interface GithubRepoContributorsGetInput {
    */
   token?: string | null;
   /**
-   * Optional exit to send from (direct otherwise)
+   * Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.
    */
   proxyUrl?: string | null;
 }
@@ -2249,7 +2249,7 @@ export interface GithubRepoIssuesGetInput {
    */
   token?: string | null;
   /**
-   * Optional exit to send from (direct otherwise)
+   * Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.
    */
   proxyUrl?: string | null;
 }
@@ -2333,7 +2333,7 @@ export interface GithubRepoStarPostInput {
    */
   token: string;
   /**
-   * Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2431,7 +2431,7 @@ export interface GithubSearchDiscussionsGetInput {
    */
   token: string;
   /**
-   * Optional exit to send from (direct otherwise)
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2789,7 +2789,7 @@ export interface GithubUserEmailsGetInput {
    */
   token: string;
   /**
-   * Optional exit to send from (direct otherwise)
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2859,7 +2859,7 @@ export interface GithubUserFollowPostInput {
    */
   token: string;
   /**
-   * Optional proxy URL. Use the same one across related calls when the upstream expects a consistent IP.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -2914,7 +2914,7 @@ export interface GithubUserGetInput {
    */
   token?: string | null;
   /**
-   * Optional exit to send from (direct otherwise)
+   * Exit to send from. Required when `token` is given (an account's request never leaves from the server IP: INVALID_INPUT without one); an anonymous read goes direct.
    */
   proxyUrl?: string | null;
 }
@@ -5756,7 +5756,7 @@ export interface WellfoundApplicationModalPostInput {
    */
   jobId: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -5829,7 +5829,7 @@ export interface WellfoundApplyPostInput {
    */
   coverLetter?: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -5995,7 +5995,7 @@ export interface WellfoundConversationDetailPostInput {
    */
   conversationType?: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6108,7 +6108,7 @@ export interface WellfoundListApplicationsPostInput {
    */
   page?: number;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6140,7 +6140,7 @@ export interface WellfoundListConversationsPostInput {
    */
   page?: number;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6224,7 +6224,7 @@ export interface WellfoundPipelineStatsPostInput {
    */
   userId: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6276,7 +6276,7 @@ export interface WellfoundRefreshOpsPostInput {
    */
   session: string;
   /**
-   * Same exit the blob was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6332,7 +6332,7 @@ export interface WellfoundSearchJobsPostInput {
    */
   hideOffPlatform?: boolean;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6407,7 +6407,7 @@ export interface WellfoundSendMessagePostInput {
    */
   messageType?: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
@@ -6438,7 +6438,7 @@ export interface WellfoundViewerPostInput {
    */
   session: string;
   /**
-   * Same exit the session was minted on. Omit to send directly.
+   * REQUIRED: the exit this account is pinned to. Without one the call is refused (INVALID_INPUT); an account's request never leaves from the server IP.
    */
   proxyUrl?: string | null;
 }
