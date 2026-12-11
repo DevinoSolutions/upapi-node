@@ -11533,7 +11533,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Optional proxy URL (http://user:pass@host:port). If set, uses only this exit IP for the BotGuard mint + scrape.',
+            "Optional proxy URL (http://user:pass@host:port). If set, uses only this exit IP for the BotGuard mint + scrape. Omitted: a pooled exit (ISP, else one sticky datacenter exit); never the server's own address. 'none' is refused.",
           title: 'Proxyurl',
         },
       },
@@ -20340,7 +20340,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "Same exit the session was minted on. Omit to replay from the session's pooled exit (never direct).",
           title: 'Proxyurl',
         },
       },
@@ -20551,7 +20552,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "Same exit the session was minted on. Omit to replay from the session's pooled exit (never direct).",
           title: 'Proxyurl',
         },
       },
@@ -20775,7 +20777,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Same exit the session was minted on. Omit to send directly.',
+          description:
+            "Same exit the session was minted on. Omit to replay from the session's pooled exit (never direct).",
           title: 'Proxyurl',
         },
       },
@@ -21266,7 +21269,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Exit to log in from. Omit to send directly. The session is bound to this exit, so every later call must pass the SAME value.',
+            'Exit to log in from (required; omitting it is refused). The session is bound to this exit, so every later call must pass the SAME value.',
           title: 'Proxyurl',
         },
       },
@@ -21400,7 +21403,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Exit to mint from (http://user:pass@host:port). Omit to send directly. The returned session is bound to whatever exit minted it, so every later call must pass the SAME value.',
+            'Exit to mint from (http://user:pass@host:port). Omit to lease a sticky pooled exit. The returned session is bound to whatever exit minted it, so every later call must pass the SAME value.',
           title: 'Proxyurl',
         },
       },
