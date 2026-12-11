@@ -8,18 +8,12 @@
 
 import type { CallOptions, UpAPI } from '../client.js';
 import type {
-  ArchiveWaybackGetInput,
-  ArchiveWaybackGetOutput,
   AudioTranscribeResultGetInput,
   AudioTranscribeResultGetOutput,
   AudioTranscribePostInput,
   AudioTranscribePostOutput,
-  BbcNewsGetInput,
-  BbcNewsGetOutput,
   BingSerpGetInput,
   BingSerpGetOutput,
-  BlueskyProfileGetInput,
-  BlueskyProfileGetOutput,
   CaptchaSolvePostInput,
   CaptchaSolvePostOutput,
   ChatousCheckSessionGetInput,
@@ -68,12 +62,8 @@ import type {
   ContraUnfollowUserPostOutput,
   CryptoPriceGetInput,
   CryptoPriceGetOutput,
-  CurrencyConvertGetInput,
-  CurrencyConvertGetOutput,
   DetectTechStackPostInput,
   DetectTechStackPostOutput,
-  DevtoArticlesSearchGetInput,
-  DevtoArticlesSearchGetOutput,
   DuckduckgoSearchGetInput,
   DuckduckgoSearchGetOutput,
   EmailGenerateAddressPostInput,
@@ -132,8 +122,6 @@ import type {
   GoogleSearchPostOutput,
   GoogleSerpGetInput,
   GoogleSerpGetOutput,
-  HackernewsSearchGetInput,
-  HackernewsSearchGetOutput,
   HtmlToPdfPostInput,
   HtmlToPdfPostOutput,
   ImageOcrPostInput,
@@ -154,8 +142,6 @@ import type {
   InstagramGetUserPostsPostOutput,
   InstagramGetUserProfilePostInput,
   InstagramGetUserProfilePostOutput,
-  IpGeolocationGetInput,
-  IpGeolocationGetOutput,
   LinkedinCheckAccountHealthPostInput,
   LinkedinCheckAccountHealthPostOutput,
   LinkedinGetProfilePostInput,
@@ -168,20 +154,10 @@ import type {
   LinkedinJobsSearchGetOutput,
   LinkedinProfileSearchPostInput,
   LinkedinProfileSearchPostOutput,
-  MastodonProfileGetInput,
-  MastodonProfileGetOutput,
-  NasaApodGetInput,
-  NasaApodGetOutput,
-  NpmPackageGetInput,
-  NpmPackageGetOutput,
   OpengraphParseGetInput,
   OpengraphParseGetOutput,
   PdfExtractTextPostInput,
   PdfExtractTextPostOutput,
-  PokeapiPokemonGetInput,
-  PokeapiPokemonGetOutput,
-  PypiPackageGetInput,
-  PypiPackageGetOutput,
   RedditCheckAccountHealthGetInput,
   RedditCheckAccountHealthGetOutput,
   RedditCheckCommentVisibilityGetInput,
@@ -202,10 +178,6 @@ import type {
   ScreenshotPostOutput,
   SitemapParseGetInput,
   SitemapParseGetOutput,
-  StackexchangeSearchGetInput,
-  StackexchangeSearchGetOutput,
-  TextAnalyzePostInput,
-  TextAnalyzePostOutput,
   TiktokCheckAccountHealthGetInput,
   TiktokCheckAccountHealthGetOutput,
   TiktokDiscoverUsersPostInput,
@@ -222,16 +194,10 @@ import type {
   TiktokGetVideoEmbedGetOutput,
   TiktokOembedGetInput,
   TiktokOembedGetOutput,
-  TimezoneLookupGetInput,
-  TimezoneLookupGetOutput,
-  TranslateTextGetInput,
-  TranslateTextGetOutput,
   UpworkJobsDetailGetInput,
   UpworkJobsDetailGetOutput,
   UpworkJobsSearchGetInput,
   UpworkJobsSearchGetOutput,
-  WeatherCurrentGetInput,
-  WeatherCurrentGetOutput,
   WebSearchPostInput,
   WebSearchPostOutput,
   WellfoundApplicationModalPostInput,
@@ -264,8 +230,6 @@ import type {
   WellfoundSendMessagePostOutput,
   WellfoundViewerPostInput,
   WellfoundViewerPostOutput,
-  WikipediaArticleGetInput,
-  WikipediaArticleGetOutput,
 } from './types.js';
 
 /**
@@ -273,11 +237,6 @@ import type {
  * they are indexed rather than dotted: `client.operations['github-trending.get']({...})`.
  */
 export type Operations = {
-  /** Wayback Machine Lookup — Find the closest Wayback Machine snapshot of a URL (optionally near a target timestamp). Returns the snapshot URL, its capture timestamp, and HTTP status. */
-  'archive-wayback.get': (
-    input: ArchiveWaybackGetInput,
-    options?: CallOptions,
-  ) => Promise<ArchiveWaybackGetOutput>;
   /** Get Transcription Result — Fetch the result of a transcription started by audio-transcribe, using its jobId. Returns the finished transcript with time-coded segments, or the current progress while it is still running. Job ids are kept for 24 hours. */
   'audio-transcribe-result.get': (
     input: AudioTranscribeResultGetInput,
@@ -288,15 +247,8 @@ export type Operations = {
     input: AudioTranscribePostInput,
     options?: CallOptions,
   ) => Promise<AudioTranscribePostOutput>;
-  /** Get BBC News Headlines — Fetch headlines from a BBC section (news / world / business / technology / science-environment / entertainment-arts / sport) via the official BBC RSS feeds. Pure HTTP (no browser). Returns title, article URL, and summary for each headline. */
-  'bbc-news.get': (input: BbcNewsGetInput, options?: CallOptions) => Promise<BbcNewsGetOutput>;
   /** Get Bing Search Results — Get Bing search results (title, URL, snippet) for a query, fetched through a real headless browser. */
   'bing-serp.get': (input: BingSerpGetInput, options?: CallOptions) => Promise<BingSerpGetOutput>;
-  /** Get Bluesky Profile — Fetch a Bluesky (AT Protocol) profile by handle or DID. Returns display name, description, avatar/banner, follower and post counts, labels, and DID. Uses the public AppView - no auth required. */
-  'bluesky-profile.get': (
-    input: BlueskyProfileGetInput,
-    options?: CallOptions,
-  ) => Promise<BlueskyProfileGetOutput>;
   /** CAPTCHA Solve — Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates. */
   'captcha-solve.post': (
     input: CaptchaSolvePostInput,
@@ -417,21 +369,11 @@ export type Operations = {
     input: CryptoPriceGetInput,
     options?: CallOptions,
   ) => Promise<CryptoPriceGetOutput>;
-  /** Convert Currency — Convert a fiat amount across one or more target currencies using ECB daily reference rates via Frankfurter. Returns both unit rates and the converted amounts. */
-  'currency-convert.get': (
-    input: CurrencyConvertGetInput,
-    options?: CallOptions,
-  ) => Promise<CurrencyConvertGetOutput>;
   /** Detect Website Tech Stack — Analyze any website to detect its technology stack — frameworks (Next.js, Nuxt, WordPress, Shopify), hosting (Vercel, Netlify, AWS), analytics (GA, Plausible, Segment), CDNs, CSS frameworks, payment providers, and more. Uses HTTP headers, HTML patterns, and script analysis. */
   'detect-tech-stack.post': (
     input: DetectTechStackPostInput,
     options?: CallOptions,
   ) => Promise<DetectTechStackPostOutput>;
-  /** Search dev.to Articles — Search articles on dev.to by tag, username, or top-of-week trending. Returns title, description, tags, author, reading time, reaction and comment counts. */
-  'devto-articles-search.get': (
-    input: DevtoArticlesSearchGetInput,
-    options?: CallOptions,
-  ) => Promise<DevtoArticlesSearchGetOutput>;
   /** Get DuckDuckGo Search Results — Get DuckDuckGo search results (title, URL, snippet) for a query, fetched through a real headless browser. */
   'duckduckgo-search.get': (
     input: DuckduckgoSearchGetInput,
@@ -577,11 +519,6 @@ export type Operations = {
     input: GoogleSerpGetInput,
     options?: CallOptions,
   ) => Promise<GoogleSerpGetOutput>;
-  /** Search Hacker News — Full-text + filter search over Hacker News (stories, comments, Show/Ask HN, front page) via Algolia's open API. Ordered by relevance or date. */
-  'hackernews-search.get': (
-    input: HackernewsSearchGetInput,
-    options?: CallOptions,
-  ) => Promise<HackernewsSearchGetOutput>;
   /** Render HTML or URL to PDF — Render a public web page or a raw HTML document to a print-quality PDF with headless Chromium — paper size, orientation, margins, scale and page ranges included. Returns base64 PDF bytes, or a signed link with output: url. */
   'html-to-pdf.post': (
     input: HtmlToPdfPostInput,
@@ -632,11 +569,6 @@ export type Operations = {
     input: InstagramGetUserProfilePostInput,
     options?: CallOptions,
   ) => Promise<InstagramGetUserProfilePostOutput>;
-  /** Geolocate IP Address — Resolve an IP (IPv4 or IPv6) to city, region, country, lat/long, timezone, ASN, and currency. Omit the ip field to geolocate the caller. */
-  'ip-geolocation.get': (
-    input: IpGeolocationGetInput,
-    options?: CallOptions,
-  ) => Promise<IpGeolocationGetOutput>;
   /** LinkedIn Check Account Health — Check whether a LinkedIn session (cookies) is still authenticated via the Voyager me endpoint. Returns isValid plus the logged-in profile name/URL. */
   'linkedin-check-account-health.post': (
     input: LinkedinCheckAccountHealthPostInput,
@@ -667,18 +599,6 @@ export type Operations = {
     input: LinkedinProfileSearchPostInput,
     options?: CallOptions,
   ) => Promise<LinkedinProfileSearchPostOutput>;
-  /** Get Mastodon Profile — Look up a Mastodon account by fully-qualified handle (e.g. Gargron@mastodon.social). Works against any Mastodon instance via its open REST API - no auth needed. */
-  'mastodon-profile.get': (
-    input: MastodonProfileGetInput,
-    options?: CallOptions,
-  ) => Promise<MastodonProfileGetOutput>;
-  /** Get NASA Astronomy Picture of the Day — Fetch NASA's Astronomy Picture of the Day (APOD). Today's by default, or any date from 1995-06-16 onwards. Returns title, explanation, media URL (+ HD variant), copyright. Uses DEMO_KEY by default; set NASA_API_KEY env for higher rate limits. */
-  'nasa-apod.get': (input: NasaApodGetInput, options?: CallOptions) => Promise<NasaApodGetOutput>;
-  /** Get npm Package — Fetch metadata for a public npm package: latest version, recent versions, maintainers, license, repository, keywords. */
-  'npm-package.get': (
-    input: NpmPackageGetInput,
-    options?: CallOptions,
-  ) => Promise<NpmPackageGetOutput>;
   /** Parse Open Graph Metadata — Fetch a URL and extract its Open Graph, Twitter Card, <title>, description, canonical, and favicon metadata - everything needed to render a rich link preview. */
   'opengraph-parse.get': (
     input: OpengraphParseGetInput,
@@ -689,16 +609,6 @@ export type Operations = {
     input: PdfExtractTextPostInput,
     options?: CallOptions,
   ) => Promise<PdfExtractTextPostOutput>;
-  /** Get Pokemon — Look up a Pokemon by name or national dex id. Returns types, abilities, base stats (HP/attack/defense/sp.atk/sp.def/speed), height/weight, and artwork URLs. */
-  'pokeapi-pokemon.get': (
-    input: PokeapiPokemonGetInput,
-    options?: CallOptions,
-  ) => Promise<PokeapiPokemonGetOutput>;
-  /** Get PyPI Package — Fetch metadata for a public PyPI package: latest version, author, license, project URLs, classifiers, requirements. */
-  'pypi-package.get': (
-    input: PypiPackageGetInput,
-    options?: CallOptions,
-  ) => Promise<PypiPackageGetOutput>;
   /** Check Reddit Account Health — Check the health and status of a Reddit account. Pass sessionCookies for the reliable authenticated read (required for new/low-karma accounts); otherwise falls back to parsing the public profile. */
   'reddit-check-account-health.get': (
     input: RedditCheckAccountHealthGetInput,
@@ -749,16 +659,6 @@ export type Operations = {
     input: SitemapParseGetInput,
     options?: CallOptions,
   ) => Promise<SitemapParseGetOutput>;
-  /** Search Stack Exchange — Full-text search over any Stack Exchange site (stackoverflow, superuser, askubuntu, etc.). Returns question id, title, tags, score, answer count, accepted-answer flag, asker, timestamps. */
-  'stackexchange-search.get': (
-    input: StackexchangeSearchGetInput,
-    options?: CallOptions,
-  ) => Promise<StackexchangeSearchGetOutput>;
-  /** Text Analyze — Analyze text: character / word / line / sentence / byte counts plus a SHA-256 digest. Pure-compute, no network — a native Rust marketplace endpoint. */
-  'text-analyze.post': (
-    input: TextAnalyzePostInput,
-    options?: CallOptions,
-  ) => Promise<TextAnalyzePostOutput>;
   /** TikTok Check Account Health — Check if TikTok account is active/suspended. Returns follower, video, and like counts. */
   'tiktok-check-account-health.get': (
     input: TiktokCheckAccountHealthGetInput,
@@ -799,16 +699,6 @@ export type Operations = {
     input: TiktokOembedGetInput,
     options?: CallOptions,
   ) => Promise<TiktokOembedGetOutput>;
-  /** Look Up Timezone — Resolve a lat/long to its IANA timezone, country, current local time, UTC offset (with DST detection), and standard offset. Uses the free timeapi.io. */
-  'timezone-lookup.get': (
-    input: TimezoneLookupGetInput,
-    options?: CallOptions,
-  ) => Promise<TimezoneLookupGetOutput>;
-  /** Translate Text — Translate short text (<=500 chars) between language codes via MyMemory Translated. Free tier is 5,000 words/day shared across callers; no auth required. */
-  'translate-text.get': (
-    input: TranslateTextGetInput,
-    options?: CallOptions,
-  ) => Promise<TranslateTextGetOutput>;
   /** Get Upwork Job Details — Read one Upwork job posting in full: the complete description, required skills, budget, how many freelancers have applied and been interviewed, and the client's country, rating, hire count and total spend. Accepts the job ciphertext or the job URL. Reads Upwork's public visitor surface — no Upwork account is required. */
   'upwork-jobs-detail.get': (
     input: UpworkJobsDetailGetInput,
@@ -819,11 +709,6 @@ export type Operations = {
     input: UpworkJobsSearchGetInput,
     options?: CallOptions,
   ) => Promise<UpworkJobsSearchGetOutput>;
-  /** Get Current Weather — Current temperature, humidity, wind, precipitation, and condition code at the given lat/long via Open-Meteo (free, no auth). Metric or imperial units. */
-  'weather-current.get': (
-    input: WeatherCurrentGetInput,
-    options?: CallOptions,
-  ) => Promise<WeatherCurrentGetOutput>;
   /** Web Search — Search the web and get structured results (titles, URLs, snippets). DuckDuckGo-backed — no browser, no CAPTCHA, fast. */
   'web-search.post': (
     input: WebSearchPostInput,
@@ -904,21 +789,10 @@ export type Operations = {
     input: WellfoundViewerPostInput,
     options?: CallOptions,
   ) => Promise<WellfoundViewerPostOutput>;
-  /** Get Wikipedia Article Summary — Fetch a Wikipedia article summary (description + extract + thumbnail + coordinates) from any supported language via the public REST API. */
-  'wikipedia-article.get': (
-    input: WikipediaArticleGetInput,
-    options?: CallOptions,
-  ) => Promise<WikipediaArticleGetOutput>;
 };
 
 export function buildOperations(client: UpAPI): Operations {
   return {
-    'archive-wayback.get': (input, options) =>
-      client.call<ArchiveWaybackGetOutput, ArchiveWaybackGetInput>(
-        'archive-wayback.get',
-        input,
-        options,
-      ),
     'audio-transcribe-result.get': (input, options) =>
       client.call<AudioTranscribeResultGetOutput, AudioTranscribeResultGetInput>(
         'audio-transcribe-result.get',
@@ -931,16 +805,8 @@ export function buildOperations(client: UpAPI): Operations {
         input,
         options,
       ),
-    'bbc-news.get': (input, options) =>
-      client.call<BbcNewsGetOutput, BbcNewsGetInput>('bbc-news.get', input, options),
     'bing-serp.get': (input, options) =>
       client.call<BingSerpGetOutput, BingSerpGetInput>('bing-serp.get', input, options),
-    'bluesky-profile.get': (input, options) =>
-      client.call<BlueskyProfileGetOutput, BlueskyProfileGetInput>(
-        'bluesky-profile.get',
-        input,
-        options,
-      ),
     'captcha-solve.post': (input, options) =>
       client.call<CaptchaSolvePostOutput, CaptchaSolvePostInput>(
         'captcha-solve.post',
@@ -1081,21 +947,9 @@ export function buildOperations(client: UpAPI): Operations {
       ),
     'crypto-price.get': (input, options) =>
       client.call<CryptoPriceGetOutput, CryptoPriceGetInput>('crypto-price.get', input, options),
-    'currency-convert.get': (input, options) =>
-      client.call<CurrencyConvertGetOutput, CurrencyConvertGetInput>(
-        'currency-convert.get',
-        input,
-        options,
-      ),
     'detect-tech-stack.post': (input, options) =>
       client.call<DetectTechStackPostOutput, DetectTechStackPostInput>(
         'detect-tech-stack.post',
-        input,
-        options,
-      ),
-    'devto-articles-search.get': (input, options) =>
-      client.call<DevtoArticlesSearchGetOutput, DevtoArticlesSearchGetInput>(
-        'devto-articles-search.get',
         input,
         options,
       ),
@@ -1259,12 +1113,6 @@ export function buildOperations(client: UpAPI): Operations {
       ),
     'google-serp.get': (input, options) =>
       client.call<GoogleSerpGetOutput, GoogleSerpGetInput>('google-serp.get', input, options),
-    'hackernews-search.get': (input, options) =>
-      client.call<HackernewsSearchGetOutput, HackernewsSearchGetInput>(
-        'hackernews-search.get',
-        input,
-        options,
-      ),
     'html-to-pdf.post': (input, options) =>
       client.call<HtmlToPdfPostOutput, HtmlToPdfPostInput>('html-to-pdf.post', input, options),
     'image-ocr.post': (input, options) =>
@@ -1317,12 +1165,6 @@ export function buildOperations(client: UpAPI): Operations {
         input,
         options,
       ),
-    'ip-geolocation.get': (input, options) =>
-      client.call<IpGeolocationGetOutput, IpGeolocationGetInput>(
-        'ip-geolocation.get',
-        input,
-        options,
-      ),
     'linkedin-check-account-health.post': (input, options) =>
       client.call<LinkedinCheckAccountHealthPostOutput, LinkedinCheckAccountHealthPostInput>(
         'linkedin-check-account-health.post',
@@ -1359,16 +1201,6 @@ export function buildOperations(client: UpAPI): Operations {
         input,
         options,
       ),
-    'mastodon-profile.get': (input, options) =>
-      client.call<MastodonProfileGetOutput, MastodonProfileGetInput>(
-        'mastodon-profile.get',
-        input,
-        options,
-      ),
-    'nasa-apod.get': (input, options) =>
-      client.call<NasaApodGetOutput, NasaApodGetInput>('nasa-apod.get', input, options),
-    'npm-package.get': (input, options) =>
-      client.call<NpmPackageGetOutput, NpmPackageGetInput>('npm-package.get', input, options),
     'opengraph-parse.get': (input, options) =>
       client.call<OpengraphParseGetOutput, OpengraphParseGetInput>(
         'opengraph-parse.get',
@@ -1381,14 +1213,6 @@ export function buildOperations(client: UpAPI): Operations {
         input,
         options,
       ),
-    'pokeapi-pokemon.get': (input, options) =>
-      client.call<PokeapiPokemonGetOutput, PokeapiPokemonGetInput>(
-        'pokeapi-pokemon.get',
-        input,
-        options,
-      ),
-    'pypi-package.get': (input, options) =>
-      client.call<PypiPackageGetOutput, PypiPackageGetInput>('pypi-package.get', input, options),
     'reddit-check-account-health.get': (input, options) =>
       client.call<RedditCheckAccountHealthGetOutput, RedditCheckAccountHealthGetInput>(
         'reddit-check-account-health.get',
@@ -1441,14 +1265,6 @@ export function buildOperations(client: UpAPI): Operations {
       client.call<ScreenshotPostOutput, ScreenshotPostInput>('screenshot.post', input, options),
     'sitemap-parse.get': (input, options) =>
       client.call<SitemapParseGetOutput, SitemapParseGetInput>('sitemap-parse.get', input, options),
-    'stackexchange-search.get': (input, options) =>
-      client.call<StackexchangeSearchGetOutput, StackexchangeSearchGetInput>(
-        'stackexchange-search.get',
-        input,
-        options,
-      ),
-    'text-analyze.post': (input, options) =>
-      client.call<TextAnalyzePostOutput, TextAnalyzePostInput>('text-analyze.post', input, options),
     'tiktok-check-account-health.get': (input, options) =>
       client.call<TiktokCheckAccountHealthGetOutput, TiktokCheckAccountHealthGetInput>(
         'tiktok-check-account-health.get',
@@ -1493,18 +1309,6 @@ export function buildOperations(client: UpAPI): Operations {
       ),
     'tiktok-oembed.get': (input, options) =>
       client.call<TiktokOembedGetOutput, TiktokOembedGetInput>('tiktok-oembed.get', input, options),
-    'timezone-lookup.get': (input, options) =>
-      client.call<TimezoneLookupGetOutput, TimezoneLookupGetInput>(
-        'timezone-lookup.get',
-        input,
-        options,
-      ),
-    'translate-text.get': (input, options) =>
-      client.call<TranslateTextGetOutput, TranslateTextGetInput>(
-        'translate-text.get',
-        input,
-        options,
-      ),
     'upwork-jobs-detail.get': (input, options) =>
       client.call<UpworkJobsDetailGetOutput, UpworkJobsDetailGetInput>(
         'upwork-jobs-detail.get',
@@ -1514,12 +1318,6 @@ export function buildOperations(client: UpAPI): Operations {
     'upwork-jobs-search.get': (input, options) =>
       client.call<UpworkJobsSearchGetOutput, UpworkJobsSearchGetInput>(
         'upwork-jobs-search.get',
-        input,
-        options,
-      ),
-    'weather-current.get': (input, options) =>
-      client.call<WeatherCurrentGetOutput, WeatherCurrentGetInput>(
-        'weather-current.get',
         input,
         options,
       ),
@@ -1612,12 +1410,6 @@ export function buildOperations(client: UpAPI): Operations {
     'wellfound-viewer.post': (input, options) =>
       client.call<WellfoundViewerPostOutput, WellfoundViewerPostInput>(
         'wellfound-viewer.post',
-        input,
-        options,
-      ),
-    'wikipedia-article.get': (input, options) =>
-      client.call<WikipediaArticleGetOutput, WikipediaArticleGetInput>(
-        'wikipedia-article.get',
         input,
         options,
       ),

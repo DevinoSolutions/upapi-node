@@ -651,10 +651,10 @@ describe('generated operation surface', () => {
     const fetchMock = mockFetch(async () => jsonResponse({ section: 'news' }));
     const sdk = client(fetchMock as unknown as typeof globalThis.fetch);
 
-    await sdk.operations['bbc-news.get']({ limit: 5 });
+    await sdk.operations['github-repo.get']({ owner: 'microsoft', repo: 'playwright' });
 
     const call = fetchMock.mock.calls[0];
-    expect(call?.[0]).toBe('https://api.upapi.io/bbc-news.get');
-    expect(call?.[1].body).toBe(JSON.stringify({ limit: 5 }));
+    expect(call?.[0]).toBe('https://api.upapi.io/github-repo.get');
+    expect(call?.[1].body).toBe(JSON.stringify({ owner: 'microsoft', repo: 'playwright' }));
   });
 });

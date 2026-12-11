@@ -6,33 +6,6 @@
  * this file is out of date.
  */
 
-// ── archive-wayback.get ─────────────────────────────────────────────────
-
-export interface ArchiveWaybackGetInput {
-  /**
-   * URL to look up in the Wayback Machine
-   */
-  url: string;
-  /**
-   * Optional target time YYYYMMDDhhmmss (partial ok). Omit for the newest snapshot.
-   */
-  timestamp?: string | null;
-}
-
-export interface ArchiveWaybackGetOutputSnapshot {
-  url: string;
-  timestamp: string;
-  takenAt: string;
-  status: number;
-}
-
-export interface ArchiveWaybackGetOutput {
-  queriedUrl: string;
-  found: boolean;
-  closest: ArchiveWaybackGetOutputSnapshot | null;
-  fetchedAt: string;
-}
-
 // ── audio-transcribe-result.get ─────────────────────────────────────────
 
 export interface AudioTranscribeResultGetInput {
@@ -149,39 +122,6 @@ export interface AudioTranscribePostOutput {
   pollAfterSec?: number | null;
 }
 
-// ── bbc-news.get ────────────────────────────────────────────────────────
-
-export interface BbcNewsGetInput {
-  /**
-   * BBC section slug
-   */
-  section?:
-    | 'news'
-    | 'world'
-    | 'business'
-    | 'technology'
-    | 'science-environment'
-    | 'entertainment-arts'
-    | 'sport';
-  /**
-   * Max headlines to return
-   */
-  limit?: number;
-}
-
-export interface BbcNewsGetOutput {
-  section: string;
-  url: string;
-  totalCount: number;
-  headlines: Array<{
-    position: number;
-    title: string;
-    url: string;
-    summary: string;
-  }>;
-  fetchedAt: string;
-}
-
 // ── bing-serp.get ───────────────────────────────────────────────────────
 
 export interface BingSerpGetInput {
@@ -209,31 +149,6 @@ export interface BingSerpGetOutput {
     displayUrl: string;
     snippet: string;
   }>;
-  fetchedAt: string;
-}
-
-// ── bluesky-profile.get ─────────────────────────────────────────────────
-
-export interface BlueskyProfileGetInput {
-  /**
-   * Bluesky handle (e.g. bsky.app) or DID (did:plc:...)
-   */
-  handle: string;
-}
-
-export interface BlueskyProfileGetOutput {
-  did: string;
-  handle: string;
-  displayName: string | null;
-  description: string | null;
-  avatar: string | null;
-  banner: string | null;
-  followersCount: number;
-  followsCount: number;
-  postsCount: number;
-  indexedAt: string | null;
-  associated: Record<string, unknown> | null;
-  labels: Array<string>;
   fetchedAt: string;
 }
 
@@ -1284,32 +1199,6 @@ export interface CryptoPriceGetOutput {
   fetchedAt: string;
 }
 
-// ── currency-convert.get ────────────────────────────────────────────────
-
-export interface CurrencyConvertGetInput {
-  /**
-   * Amount of the base currency to convert
-   */
-  amount?: number;
-  /**
-   * ISO-4217 base currency code (e.g. USD)
-   */
-  base: string;
-  /**
-   * Comma-separated ISO-4217 target currency codes (e.g. EUR,GBP,JPY)
-   */
-  targets: string;
-}
-
-export interface CurrencyConvertGetOutput {
-  amount: number;
-  base: string;
-  date: string;
-  rates: Record<string, number>;
-  converted: Record<string, number>;
-  fetchedAt: string;
-}
-
 // ── detect-tech-stack.post ──────────────────────────────────────────────
 
 export interface DetectTechStackPostInput {
@@ -1339,47 +1228,6 @@ export interface DetectTechStackPostOutput {
    * True when the page was larger than the analysed prefix, so only its first 500,000 characters were inspected and a signature after that point cannot be reported.
    */
   truncated?: boolean;
-}
-
-// ── devto-articles-search.get ───────────────────────────────────────────
-
-export interface DevtoArticlesSearchGetInput {
-  /**
-   * Filter by single tag (e.g. javascript, python, ai)
-   */
-  tag?: string | null;
-  /**
-   * Filter by author username
-   */
-  username?: string | null;
-  /**
-   * If true, return the top articles of the week (ignores tag/username)
-   */
-  topArticles?: boolean;
-  pageSize?: number;
-}
-
-export interface DevtoArticlesSearchGetOutputArticle {
-  id: number;
-  title: string;
-  description: string;
-  url: string;
-  slug: string;
-  publishedAt: string;
-  readingTimeMinutes: number;
-  commentsCount: number;
-  reactionsCount: number;
-  positiveReactionsCount: number;
-  tags: Array<string>;
-  author: string;
-  authorUsername: string;
-  coverImage: string | null;
-}
-
-export interface DevtoArticlesSearchGetOutput {
-  totalReturned: number;
-  articles: Array<DevtoArticlesSearchGetOutputArticle>;
-  fetchedAt: string;
 }
 
 // ── duckduckgo-search.get ───────────────────────────────────────────────
@@ -3442,43 +3290,6 @@ export interface GoogleSerpGetOutput {
   fetchedAt: string;
 }
 
-// ── hackernews-search.get ───────────────────────────────────────────────
-
-export interface HackernewsSearchGetInput {
-  /**
-   * Full-text search query
-   */
-  query: string;
-  /**
-   * HN Algolia tag filter: story, comment, poll, show_hn, ask_hn, front_page, etc.
-   */
-  tags?: string;
-  /**
-   * Sort order
-   */
-  order?: string;
-  hitsPerPage?: number;
-}
-
-export interface HackernewsSearchGetOutputHit {
-  id: string;
-  title: string;
-  author: string;
-  url: string;
-  points: number | null;
-  numComments: number | null;
-  createdAt: string;
-  tags: Array<string>;
-  storyText: string | null;
-}
-
-export interface HackernewsSearchGetOutput {
-  query: string;
-  totalHits: number;
-  hits: Array<HackernewsSearchGetOutputHit>;
-  fetchedAt: string;
-}
-
 // ── html-to-pdf.post ────────────────────────────────────────────────────
 
 export interface HtmlToPdfPostInput {
@@ -3970,32 +3781,6 @@ export interface InstagramGetUserProfilePostOutput {
   elapsedMs: number;
 }
 
-// ── ip-geolocation.get ──────────────────────────────────────────────────
-
-export interface IpGeolocationGetInput {
-  /**
-   * IPv4 or IPv6 address; omit to geolocate the caller
-   */
-  ip?: string | null;
-}
-
-export interface IpGeolocationGetOutput {
-  ip: string;
-  city: string | null;
-  region: string | null;
-  country: string | null;
-  countryCode: string | null;
-  postal: string | null;
-  latitude: number | null;
-  longitude: number | null;
-  timezone: string | null;
-  org: string | null;
-  asn: string | null;
-  languages: Array<string>;
-  currency: string | null;
-  fetchedAt: string;
-}
-
 // ── linkedin-check-account-health.post ──────────────────────────────────
 
 export interface LinkedinCheckAccountHealthPostInput {
@@ -4277,91 +4062,6 @@ export interface LinkedinProfileSearchPostOutput {
   elapsedMs: number;
 }
 
-// ── mastodon-profile.get ────────────────────────────────────────────────
-
-export interface MastodonProfileGetInput {
-  /**
-   * Fully-qualified Mastodon handle, e.g. "Gargron@mastodon.social"
-   */
-  handle: string;
-}
-
-export interface MastodonProfileGetOutput {
-  id: string;
-  username: string;
-  acct: string;
-  instance: string;
-  displayName: string;
-  note: string;
-  url: string;
-  avatar: string | null;
-  header: string | null;
-  followersCount: number;
-  followingCount: number;
-  statusesCount: number;
-  createdAt: string | null;
-  lastStatusAt: string | null;
-  locked: boolean;
-  bot: boolean;
-  discoverable: boolean | null;
-  group: boolean;
-  fetchedAt: string;
-}
-
-// ── nasa-apod.get ───────────────────────────────────────────────────────
-
-export interface NasaApodGetInput {
-  /**
-   * YYYY-MM-DD; omit for today. Must be on or after 1995-06-16.
-   */
-  date?: string | null;
-  /**
-   * Include high-resolution URL when available
-   */
-  hd?: boolean;
-}
-
-export interface NasaApodGetOutput {
-  date: string;
-  title: string;
-  explanation: string;
-  mediaType: string;
-  url: string;
-  hdurl: string | null;
-  copyright: string | null;
-  fetchedAt: string;
-}
-
-// ── npm-package.get ─────────────────────────────────────────────────────
-
-export interface NpmPackageGetInput {
-  /**
-   * Package name, including @scope/ for scoped packages (e.g. @angular/core)
-   */
-  name: string;
-}
-
-export interface NpmPackageGetOutputVersion {
-  version: string;
-  publishedAt: string | null;
-}
-
-export interface NpmPackageGetOutput {
-  name: string;
-  description: string | null;
-  latestVersion: string;
-  versionCount: number;
-  latestVersions: Array<NpmPackageGetOutputVersion>;
-  license: string | null;
-  homepage: string | null;
-  repository: string | null;
-  keywords: Array<string>;
-  maintainers: Array<string>;
-  createdAt: string | null;
-  modifiedAt: string | null;
-  fetchedAt: string;
-}
-
 // ── opengraph-parse.get ─────────────────────────────────────────────────
 
 export interface OpengraphParseGetInput {
@@ -4453,60 +4153,6 @@ export interface PdfExtractTextPostOutput {
    * True when output was cut at the 600000-character response cap
    */
   truncated: boolean;
-}
-
-// ── pokeapi-pokemon.get ─────────────────────────────────────────────────
-
-export interface PokeapiPokemonGetInput {
-  /**
-   * Pokemon name (e.g. pikachu) or numeric dex id (as string)
-   */
-  name: string;
-}
-
-export interface PokeapiPokemonGetOutputStat {
-  name: string;
-  baseStat: number;
-}
-
-export interface PokeapiPokemonGetOutput {
-  id: number;
-  name: string;
-  height: number;
-  weight: number;
-  types: Array<string>;
-  abilities: Array<string>;
-  stats: Array<PokeapiPokemonGetOutputStat>;
-  baseExperience: number | null;
-  spriteFront: string | null;
-  officialArtwork: string | null;
-  fetchedAt: string;
-}
-
-// ── pypi-package.get ────────────────────────────────────────────────────
-
-export interface PypiPackageGetInput {
-  /**
-   * PyPI package name (e.g. django, curl-cffi)
-   */
-  name: string;
-}
-
-export interface PypiPackageGetOutput {
-  name: string;
-  summary: string | null;
-  latestVersion: string;
-  license: string | null;
-  author: string | null;
-  authorEmail: string | null;
-  homepage: string | null;
-  projectUrls: Record<string, string>;
-  requiresPython: string | null;
-  keywords: Array<string>;
-  classifiers: Array<string>;
-  releaseCount: number;
-  latestReleaseUploaded: string | null;
-  fetchedAt: string;
 }
 
 // ── reddit-check-account-health.get ─────────────────────────────────────
@@ -5095,67 +4741,6 @@ export interface SitemapParseGetOutput {
   fetchedAt: string;
 }
 
-// ── stackexchange-search.get ────────────────────────────────────────────
-
-export interface StackexchangeSearchGetInput {
-  /**
-   * Full-text search query
-   */
-  query: string;
-  /**
-   * Stack Exchange site slug (stackoverflow, superuser, askubuntu, serverfault, etc.)
-   */
-  site?: string;
-  pageSize?: number;
-  sort?: string;
-}
-
-export interface StackexchangeSearchGetOutputHit {
-  questionId: number;
-  title: string;
-  link: string;
-  tags: Array<string>;
-  score: number;
-  answerCount: number;
-  viewCount: number;
-  isAnswered: boolean;
-  hasAcceptedAnswer: boolean;
-  askedBy: string;
-  createdAt: string;
-  lastActivity: string;
-}
-
-export interface StackexchangeSearchGetOutput {
-  query: string;
-  site: string;
-  totalReturned: number;
-  hasMore: boolean;
-  quotaRemaining: number | null;
-  hits: Array<StackexchangeSearchGetOutputHit>;
-  fetchedAt: string;
-}
-
-// ── text-analyze.post ───────────────────────────────────────────────────
-
-export interface TextAnalyzePostInput {
-  /**
-   * The text to analyze.
-   */
-  text: string;
-}
-
-export interface TextAnalyzePostOutput {
-  bytes: number;
-  characters: number;
-  lines: number;
-  sentences: number;
-  /**
-   * Lowercase hex SHA-256 of the UTF-8 bytes.
-   */
-  sha256: string;
-  words: number;
-}
-
 // ── tiktok-check-account-health.get ─────────────────────────────────────
 
 export interface TiktokCheckAccountHealthGetInput {
@@ -5516,64 +5101,6 @@ export interface TiktokOembedGetOutput {
   elapsedMs: number;
 }
 
-// ── timezone-lookup.get ─────────────────────────────────────────────────
-
-export interface TimezoneLookupGetInput {
-  /**
-   * Decimal latitude
-   */
-  latitude: number;
-  /**
-   * Decimal longitude
-   */
-  longitude: number;
-}
-
-export interface TimezoneLookupGetOutput {
-  timezone: string;
-  countryCode: string | null;
-  countryName: string | null;
-  currentLocalTime: string;
-  currentUtcOffsetSeconds: number;
-  standardUtcOffsetSeconds: number;
-  daylightSavingsUtcOffsetSeconds: number;
-  isDaylightSavingTime: boolean;
-  fetchedAt: string;
-}
-
-// ── translate-text.get ──────────────────────────────────────────────────
-
-export interface TranslateTextGetInput {
-  /**
-   * Text to translate (<=500 chars)
-   */
-  text: string;
-  /**
-   * Source language code (or 'auto')
-   */
-  source?: string;
-  /**
-   * Target language code (e.g. en, fr, de, ja, es)
-   */
-  target: string;
-}
-
-export interface TranslateTextGetOutputMatch {
-  translation: string;
-  quality: number;
-  source: string | null;
-}
-
-export interface TranslateTextGetOutput {
-  text: string;
-  sourceLang: string;
-  targetLang: string;
-  translation: string;
-  quality: number;
-  matches: Array<TranslateTextGetOutputMatch>;
-  fetchedAt: string;
-}
-
 // ── upwork-jobs-detail.get ──────────────────────────────────────────────
 
 export interface UpworkJobsDetailGetInput {
@@ -5668,41 +5195,6 @@ export interface UpworkJobsSearchGetOutput {
   jobs: Array<UpworkJobsSearchGetOutputJobResult>;
   fetchedAt: string;
   elapsedMs: number;
-}
-
-// ── weather-current.get ─────────────────────────────────────────────────
-
-export interface WeatherCurrentGetInput {
-  /**
-   * Decimal latitude
-   */
-  latitude: number;
-  /**
-   * Decimal longitude
-   */
-  longitude: number;
-  /**
-   * metric: °C, km/h; imperial: °F, mph
-   */
-  units?: string;
-}
-
-export interface WeatherCurrentGetOutput {
-  latitude: number;
-  longitude: number;
-  temperature: number;
-  apparentTemperature: number;
-  humidity: number;
-  windSpeed: number;
-  windDirection: number;
-  weatherCode: number;
-  weatherDescription: string;
-  isDay: boolean;
-  precipitation: number;
-  cloudCover: number;
-  units: string;
-  observedAt: string;
-  fetchedAt: string;
 }
 
 // ── web-search.post ─────────────────────────────────────────────────────
@@ -6461,33 +5953,4 @@ export interface WellfoundViewerPostOutput {
    * Refreshed blob carrying rotated cookies. Persist THIS one, not the input.
    */
   session?: string;
-}
-
-// ── wikipedia-article.get ───────────────────────────────────────────────
-
-export interface WikipediaArticleGetInput {
-  /**
-   * Article title, URL-style slug, or free-form text (e.g. "Albert Einstein")
-   */
-  title: string;
-  /**
-   * Wikipedia language code
-   */
-  language?: string;
-}
-
-export interface WikipediaArticleGetOutput {
-  title: string;
-  displayTitle: string;
-  description: string | null;
-  extract: string;
-  extractHtml: string;
-  pageUrl: string;
-  lang: string;
-  revision: string | null;
-  timestamp: string | null;
-  thumbnail: string | null;
-  originalImage: string | null;
-  coordinates: Record<string, number> | null;
-  fetchedAt: string;
 }

@@ -197,7 +197,7 @@ function newIdempotencyKey(): string {
  */
 export class UpAPI {
   readonly baseUrl: string;
-  /** Per-op typed methods keyed by slug, e.g. `client.operations['ip-geolocation.get']({...})`. */
+  /** Per-op typed methods keyed by slug, e.g. `client.operations['github-repo.get']({...})`. */
   readonly operations: Operations;
 
   readonly #apiKey: string;

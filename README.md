@@ -21,10 +21,10 @@ import { UpAPI } from '@upapi/sdk';
 const upapi = new UpAPI({ apiKey: process.env.UPAPI_API_KEY! });
 
 // Typed per-operation surface — input and output types come from the op's schema.
-const news = await upapi.operations['bbc-news.get']({ section: 'technology', limit: 5 });
+const repo = await upapi.operations['github-repo.get']({ owner: 'microsoft', repo: 'playwright' });
 
 // Or the generic escape hatch for a slug this build predates.
-const geo = await upapi.call('ip-geolocation.get', { ip: '1.1.1.1' });
+const user = await upapi.call('github-user.get', { username: 'torvalds' });
 ```
 
 Slugs contain `.` and `-`, so `operations` is indexed rather than dotted.
@@ -56,7 +56,10 @@ would be overwritten by whichever concurrent request landed last — exactly whe
 quota state matters most.
 
 ```ts
-const { data, rateLimit, requestId, cached } = await upapi.callWithMeta('bbc-news.get', {});
+const { data, rateLimit, requestId, cached } = await upapi.callWithMeta('github-repo.get', {
+  owner: 'microsoft',
+  repo: 'playwright',
+});
 const usage = await upapi.usage(); // plan, limits, consumption — free to poll
 ```
 
@@ -109,10 +112,12 @@ Only operations whose `publishTargets` include `upapi` are emitted. Gated-privat
 automation ops are excluded — the gateway 404s them for every key, so listing them
 would advertise unreachable endpoints and name the automation surface publicly.
 
-All three worker languages are covered. The Rust worker's `text-analyze.post` used to
+All three worker languages are READ. The Rust worker's `text-analyze.post` used to
 be a known gap — its schema was read as "only knowable from the live engine", which
 generation cannot depend on — until `scripts/lib/rust-manifest.ts` began deriving the
-manifest and schemas from the `.rs` source, statically and with no Rust toolchain.
+manifest and schemas from the `.rs` source, statically and with no Rust toolchain. (The op was
+unpublished on 2026-12-10, so the generated SDK carries no Rust operation today; the loader stays,
+so the next public Rust op appears without further work.)
 
 ### Why the schema→TS emitter is in-tree
 
