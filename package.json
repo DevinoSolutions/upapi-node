@@ -1,6 +1,6 @@
 {
   "name": "@upapi/sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "upAPI (upapi.io) TypeScript SDK: a typed client for the upAPI API marketplace and gateway, one method per public operation, generated from the operation catalog.",
   "keywords": [
     "upapi",
@@ -38,7 +38,8 @@
   },
   "files": [
     "dist",
-    "openapi.json"
+    "openapi.json",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=20.0.0"

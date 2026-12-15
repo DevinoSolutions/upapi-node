@@ -32,7 +32,6 @@ export const OPERATION_SLUGS = [
   'audio-transcribe-result.get',
   'audio-transcribe.post',
   'bing-serp.get',
-  'captcha-solve.post',
   'chatous-check-session.get',
   'chatous-dequeue.post',
   'chatous-end-chat.post',
@@ -532,389 +531,6 @@ export const OPERATIONS: readonly OperationMeta[] = [
       required: ['query', 'totalCount', 'results', 'fetchedAt'],
       additionalProperties: false,
       $schema: 'http://json-schema.org/draft-07/schema#',
-    },
-  },
-  {
-    slug: 'captcha-solve.post',
-    operationId: 'captcha_solve_post',
-    name: 'CAPTCHA Solve',
-    description:
-      'Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates.',
-    category: 'internal',
-    tags: ['internal', 'captcha'],
-    workerLanguage: 'python',
-    publishTargets: ['upapi'],
-    unitWeight: 1,
-    inputSchema: {
-      properties: {
-        type: {
-          description: "Widget type; the first three are Stealth's own names",
-          enum: [
-            'turnstile',
-            'turnstile_headful',
-            'recaptcha-v2',
-            'recaptcha-v3',
-            'hcaptcha',
-            'funcaptcha',
-            'funcaptcha_vlm',
-            'image',
-            'datadome_slider',
-            'cloudflare_challenge',
-            'captchafox',
-            'perimeterx',
-            'aliyun_slider',
-            'tiktok_slide',
-          ],
-          title: 'Type',
-          type: 'string',
-        },
-        siteKey: {
-          anyOf: [
-            {
-              minLength: 1,
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'data-sitekey (FunCaptcha: the public key)',
-          title: 'Sitekey',
-        },
-        pageUrl: {
-          anyOf: [
-            {
-              minLength: 1,
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'URL of the page showing the widget',
-          title: 'Pageurl',
-        },
-        action: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'reCAPTCHA v3 action (required) or Turnstile data-action',
-          title: 'Action',
-        },
-        cdata: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'Turnstile data-cdata',
-          title: 'Cdata',
-        },
-        enterprise: {
-          default: false,
-          description: 'reCAPTCHA Enterprise tasks',
-          title: 'Enterprise',
-          type: 'boolean',
-        },
-        invisible: {
-          default: false,
-          description: 'reCAPTCHA v2 without a checkbox',
-          title: 'Invisible',
-          type: 'boolean',
-        },
-        funcaptchaSubdomain: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'Arkose API subdomain when the site uses its own',
-          title: 'Funcaptchasubdomain',
-        },
-        imageBase64: {
-          anyOf: [
-            {
-              minLength: 1,
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=image or funcaptcha_vlm: the PNG/JPEG, base64',
-          title: 'Imagebase64',
-        },
-        instruction: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: the challenge instruction text',
-          title: 'Instruction',
-        },
-        imgWidth: {
-          anyOf: [
-            {
-              type: 'integer',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: image width in px',
-          title: 'Imgwidth',
-        },
-        imgHeight: {
-          anyOf: [
-            {
-              type: 'integer',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: image height in px',
-          title: 'Imgheight',
-        },
-        captchaUrl: {
-          anyOf: [
-            {
-              minLength: 1,
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=datadome_slider: the captcha-delivery.com URL',
-          title: 'Captchaurl',
-        },
-        userAgent: {
-          anyOf: [
-            {
-              minLength: 1,
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=datadome_slider: the UA that hit the wall (DataDome checks coherence)',
-          title: 'Useragent',
-        },
-        proxyUrl: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description:
-            "type=turnstile_headful/datadome_slider/cloudflare_challenge/captchafox/perimeterx: proxy for the solve (IP-bound tokens require the caller's exit)",
-          title: 'Proxyurl',
-        },
-        steps: {
-          anyOf: [
-            {
-              items: {
-                additionalProperties: true,
-                type: 'object',
-              },
-              type: 'array',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description:
-            'type=turnstile_headful: pre-token page interaction steps. Each dict: {"fill": "selector", "value": "text"} or {"click": "selector", "textMatch": "button text"} or {"wait": "turnstile"}',
-          title: 'Steps',
-        },
-      },
-      required: ['type'],
-      title: 'Input',
-      type: 'object',
-    },
-    outputSchema: {
-      properties: {
-        type: {
-          enum: [
-            'turnstile',
-            'turnstile_headful',
-            'recaptcha-v2',
-            'recaptcha-v3',
-            'hcaptcha',
-            'funcaptcha',
-            'funcaptcha_vlm',
-            'image',
-            'datadome_slider',
-            'cloudflare_challenge',
-            'captchafox',
-            'perimeterx',
-            'aliyun_slider',
-            'tiktok_slide',
-          ],
-          title: 'Type',
-          type: 'string',
-        },
-        token: {
-          default: '',
-          description:
-            'The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)',
-          title: 'Token',
-          type: 'string',
-        },
-        solveMs: {
-          description: 'Time the provider took',
-          title: 'Solvems',
-          type: 'integer',
-        },
-        clickX: {
-          anyOf: [
-            {
-              type: 'integer',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: x coordinate to click',
-          title: 'Clickx',
-        },
-        clickY: {
-          anyOf: [
-            {
-              type: 'integer',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: y coordinate to click',
-          title: 'Clicky',
-        },
-        action: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: button action (submit/right_arrow/left_arrow)',
-          title: 'Action',
-        },
-        reasoning: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=funcaptcha_vlm: VLM reasoning for the choice',
-          title: 'Reasoning',
-        },
-        cookies: {
-          anyOf: [
-            {
-              items: {
-                additionalProperties: {
-                  type: 'string',
-                },
-                type: 'object',
-              },
-              type: 'array',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description:
-            'type=cloudflare_challenge/perimeterx: cookies earned by the solve ({name, value} list; replay from the same exit IP + userAgent)',
-          title: 'Cookies',
-        },
-        solveUserAgent: {
-          anyOf: [
-            {
-              type: 'string',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description:
-            'type=cloudflare_challenge: the browser UA that earned the clearance (the caller MUST replay it; cf_clearance is UA-bound)',
-          title: 'Solveuseragent',
-        },
-        solved: {
-          anyOf: [
-            {
-              type: 'boolean',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=aliyun_slider: True if the slider was solved',
-          title: 'Solved',
-        },
-        gapX: {
-          anyOf: [
-            {
-              type: 'integer',
-            },
-            {
-              type: 'null',
-            },
-          ],
-          default: null,
-          description: 'type=tiktok_slide: x pixel offset of the gap',
-          title: 'Gapx',
-        },
-      },
-      required: ['type', 'solveMs'],
-      title: 'Output',
-      type: 'object',
     },
   },
   {
@@ -4628,91 +4244,108 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'duckduckgo_search_get',
     name: 'Get DuckDuckGo Search Results',
     description:
-      'Get DuckDuckGo search results (title, URL, snippet) for a query, fetched through a real headless browser.',
+      "Get DuckDuckGo search results (title, URL, snippet) for a query, read from DuckDuckGo's own HTML results pages.",
     category: 'SEO tools',
-    tags: ['duckduckgo', 'search', 'serp', 'browser'],
-    workerLanguage: 'ts',
+    tags: ['duckduckgo', 'search', 'serp'],
+    workerLanguage: 'python',
     publishTargets: ['upapi', 'rapidapi', 'apify'],
     unitWeight: 25,
     inputSchema: {
-      type: 'object',
       properties: {
         query: {
-          type: 'string',
-          minLength: 1,
-          maxLength: 200,
           description: 'Search query',
+          maxLength: 200,
+          minLength: 1,
+          title: 'Query',
+          type: 'string',
         },
         limit: {
-          type: 'integer',
-          minimum: 1,
-          maximum: 50,
           default: 10,
           description: 'Max results',
+          maximum: 50,
+          minimum: 1,
+          title: 'Limit',
+          type: 'integer',
         },
         safeSearch: {
-          type: 'string',
-          enum: ['strict', 'moderate', 'off'],
           default: 'moderate',
-          description: 'Safe-search level; invalid values are rejected by the gateway',
+          description: 'Safe-search level; invalid values are rejected',
+          enum: ['strict', 'moderate', 'off'],
+          title: 'Safesearch',
+          type: 'string',
         },
       },
       required: ['query'],
-      additionalProperties: false,
-      $schema: 'http://json-schema.org/draft-07/schema#',
+      title: 'Input',
+      type: 'object',
     },
     outputSchema: {
-      type: 'object',
+      $defs: {
+        ResultItem: {
+          properties: {
+            position: {
+              exclusiveMinimum: 0,
+              title: 'Position',
+              type: 'integer',
+            },
+            title: {
+              title: 'Title',
+              type: 'string',
+            },
+            url: {
+              format: 'uri',
+              title: 'Url',
+              type: 'string',
+            },
+            displayUrl: {
+              title: 'Displayurl',
+              type: 'string',
+            },
+            snippet: {
+              title: 'Snippet',
+              type: 'string',
+            },
+          },
+          required: ['position', 'title', 'url', 'displayUrl', 'snippet'],
+          title: 'ResultItem',
+          type: 'object',
+        },
+      },
       properties: {
         query: {
+          title: 'Query',
           type: 'string',
         },
         totalCount: {
-          type: 'integer',
           minimum: 0,
+          title: 'Totalcount',
+          type: 'integer',
         },
         results: {
-          type: 'array',
           items: {
-            type: 'object',
-            properties: {
-              position: {
-                type: 'integer',
-                exclusiveMinimum: 0,
-              },
-              title: {
-                type: 'string',
-              },
-              url: {
-                type: 'string',
-                format: 'uri',
-              },
-              displayUrl: {
-                type: 'string',
-              },
-              snippet: {
-                type: 'string',
-              },
-            },
-            required: ['position', 'title', 'url', 'displayUrl', 'snippet'],
-            additionalProperties: false,
+            $ref: '#/$defs/ResultItem',
           },
+          title: 'Results',
+          type: 'array',
         },
         fetchedAt: {
+          title: 'Fetchedat',
           type: 'string',
         },
         engine: {
-          type: 'string',
           const: 'duckduckgo-html',
+          title: 'Engine',
+          type: 'string',
         },
         elapsedMs: {
-          type: 'integer',
           minimum: 0,
+          title: 'Elapsedms',
+          type: 'integer',
         },
       },
       required: ['query', 'totalCount', 'results', 'fetchedAt', 'engine', 'elapsedMs'],
-      additionalProperties: false,
-      $schema: 'http://json-schema.org/draft-07/schema#',
+      title: 'Output',
+      type: 'object',
     },
   },
   {
@@ -11033,91 +10666,107 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'google_serp_get',
     name: 'Get Google Search Results',
     description:
-      'Get Google search results (title, URL, snippet) for a query, fetched through a real headless browser.',
+      'Get Google search results (title, URL, snippet) for a query, fetched from Google itself through a real browser session.',
     category: 'SEO tools',
     tags: ['google', 'search', 'serp', 'browser'],
-    workerLanguage: 'ts',
+    workerLanguage: 'python',
     publishTargets: ['upapi', 'rapidapi', 'apify'],
     unitWeight: 25,
     inputSchema: {
-      type: 'object',
       properties: {
         query: {
-          type: 'string',
-          minLength: 1,
-          maxLength: 200,
           description: 'Search query',
+          maxLength: 200,
+          minLength: 1,
+          title: 'Query',
+          type: 'string',
         },
         limit: {
-          type: 'integer',
-          minimum: 1,
-          maximum: 50,
           default: 10,
           description: 'Max results',
+          maximum: 50,
+          minimum: 1,
+          title: 'Limit',
+          type: 'integer',
         },
         country: {
-          type: 'string',
-          minLength: 2,
-          maxLength: 2,
           default: 'us',
           description: 'Country code (ISO 3166-1 alpha-2)',
+          maxLength: 2,
+          minLength: 2,
+          title: 'Country',
+          type: 'string',
         },
         language: {
-          type: 'string',
-          minLength: 2,
-          maxLength: 5,
           default: 'en',
           description: 'Language code',
+          maxLength: 5,
+          minLength: 2,
+          title: 'Language',
+          type: 'string',
         },
       },
       required: ['query'],
-      additionalProperties: false,
-      $schema: 'http://json-schema.org/draft-07/schema#',
+      title: 'Input',
+      type: 'object',
     },
     outputSchema: {
-      type: 'object',
+      $defs: {
+        ResultItem: {
+          properties: {
+            position: {
+              exclusiveMinimum: 0,
+              title: 'Position',
+              type: 'integer',
+            },
+            title: {
+              title: 'Title',
+              type: 'string',
+            },
+            url: {
+              format: 'uri',
+              title: 'Url',
+              type: 'string',
+            },
+            displayUrl: {
+              title: 'Displayurl',
+              type: 'string',
+            },
+            snippet: {
+              title: 'Snippet',
+              type: 'string',
+            },
+          },
+          required: ['position', 'title', 'url', 'displayUrl', 'snippet'],
+          title: 'ResultItem',
+          type: 'object',
+        },
+      },
       properties: {
         query: {
+          title: 'Query',
           type: 'string',
         },
         totalCount: {
-          type: 'integer',
           minimum: 0,
+          title: 'Totalcount',
+          type: 'integer',
         },
         results: {
-          type: 'array',
           items: {
-            type: 'object',
-            properties: {
-              position: {
-                type: 'integer',
-                exclusiveMinimum: 0,
-              },
-              title: {
-                type: 'string',
-              },
-              url: {
-                type: 'string',
-                format: 'uri',
-              },
-              displayUrl: {
-                type: 'string',
-              },
-              snippet: {
-                type: 'string',
-              },
-            },
-            required: ['position', 'title', 'url', 'displayUrl', 'snippet'],
-            additionalProperties: false,
+            $ref: '#/$defs/ResultItem',
           },
+          title: 'Results',
+          type: 'array',
         },
         fetchedAt: {
+          title: 'Fetchedat',
           type: 'string',
         },
       },
       required: ['query', 'totalCount', 'results', 'fetchedAt'],
-      additionalProperties: false,
-      $schema: 'http://json-schema.org/draft-07/schema#',
+      title: 'Output',
+      type: 'object',
     },
   },
   {
@@ -12141,7 +11790,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'instagram_get_user_by_id_post',
     name: 'Instagram Get User By Id',
     description:
-      'Resolve an Instagram profile from a numeric user id, no login. Anonymous returns identity (username, profile picture) — see detailLevel.',
+      'Resolve an Instagram profile from a numeric user id, no login. Anonymous returns identity (username, profile picture) — see detailLevel. Since 2026-12 Instagram refuses every logged-out lookup by id: the call then answers FORBIDDEN (403, not billed); use instagram-get-user-profile with the username.',
     category: 'Social Media',
     tags: ['instagram', 'profile', 'user', 'scraping', 'social', 'http'],
     workerLanguage: 'python',
@@ -12412,7 +12061,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'instagram_get_user_posts_post',
     name: 'Instagram Get User Posts',
     description:
-      "Get a user's recent posts with engagement metrics. Rate-limited — use proxy rotation for bulk. No auth needed.",
+      "Get a user's recent posts. With username: the 12 newest from the public profile page, no auth, no counts. Without username (or with maxId) Instagram's logged-out feed by id is closed since 2026-12: such a call answers FORBIDDEN (403, not billed).",
     category: 'Social Media',
     tags: ['instagram', 'posts', 'feed', 'scraping', 'social'],
     workerLanguage: 'python',
@@ -12421,10 +12070,25 @@ export const OPERATIONS: readonly OperationMeta[] = [
     inputSchema: {
       properties: {
         userId: {
-          description: 'Instagram user PK (numeric ID, from get-user-profile)',
+          description:
+            'Instagram user PK (numeric ID, from get-user-profile). Pass username too: a logged-out read by id alone is refused by Instagram (FORBIDDEN, not billed).',
           minLength: 1,
           title: 'Userid',
           type: 'string',
+        },
+        username: {
+          anyOf: [
+            {
+              type: 'string',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            "This account's handle: the first page then comes from the public profile page, no session (12 newest posts, no counts, no paging).",
+          title: 'Username',
         },
         count: {
           default: 12,
@@ -12444,7 +12108,8 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description: 'Pagination cursor (next_max_id from previous call)',
+          description:
+            'Pagination cursor (next_max_id from previous call). Paging reads the feed by id, which Instagram refuses to a logged-out caller (FORBIDDEN, not billed).',
           title: 'Maxid',
         },
         proxyUrl: {
@@ -12500,14 +12165,28 @@ export const OPERATIONS: readonly OperationMeta[] = [
               type: 'string',
             },
             likeCount: {
+              anyOf: [
+                {
+                  type: 'integer',
+                },
+                {
+                  type: 'null',
+                },
+              ],
               default: 0,
               title: 'Likecount',
-              type: 'integer',
             },
             commentCount: {
+              anyOf: [
+                {
+                  type: 'integer',
+                },
+                {
+                  type: 'null',
+                },
+              ],
               default: 0,
               title: 'Commentcount',
-              type: 'integer',
             },
             mediaType: {
               default: 1,
@@ -12576,7 +12255,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'instagram_get_user_profile_post',
     name: 'Instagram Get User Profile',
     description:
-      'Get full Instagram user profile (bio, stats, verified, business status). Works for public profiles without auth.',
+      'Get an Instagram user profile (id, bio, follower stats, verified, private) from the public profile page. No auth needed.',
     category: 'Social Media',
     tags: ['instagram', 'user', 'profile', 'scraping', 'social'],
     workerLanguage: 'python',
@@ -12613,8 +12292,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
             },
           ],
           default: null,
-          description:
-            'JSON-serialized dict of web session cookies (sessionid, csrftoken, etc.) for authenticated reads. When absent the read is unauthenticated.',
+          description: 'Ignored: the profile is read with no session.',
           title: 'Sessioncookies',
         },
       },
@@ -12641,16 +12319,32 @@ export const OPERATIONS: readonly OperationMeta[] = [
           type: 'string',
         },
         isPrivate: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Isprivate',
-          type: 'boolean',
         },
         isVerified: {
           title: 'Isverified',
           type: 'boolean',
         },
         isBusinessAccount: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Isbusinessaccount',
-          type: 'boolean',
         },
         profilePicUrl: {
           anyOf: [
@@ -12689,16 +12383,40 @@ export const OPERATIONS: readonly OperationMeta[] = [
           title: 'Categoryname',
         },
         followers: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Followers',
-          type: 'integer',
         },
         following: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Following',
-          type: 'integer',
         },
         postCount: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Postcount',
-          type: 'integer',
         },
         instagramId: {
           title: 'Instagramid',
@@ -12718,12 +12436,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
         'username',
         'fullName',
         'biography',
-        'isPrivate',
         'isVerified',
-        'isBusinessAccount',
-        'followers',
-        'following',
-        'postCount',
         'instagramId',
         'fetchedAt',
         'elapsedMs',
@@ -13627,7 +13340,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var.',
+            'Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var, then to a pooled exit; never sent direct.',
           title: 'Proxyurl',
         },
       },
@@ -14506,7 +14219,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
+            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
           title: 'Sessioncookies',
         },
         proxyUrl: {
@@ -15013,7 +14726,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
+            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
           title: 'Sessioncookies',
         },
         proxyUrl: {
@@ -15265,7 +14978,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
+            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
           title: 'Sessioncookies',
         },
         proxyUrl: {
@@ -15446,7 +15159,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
+            "REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.",
           title: 'Sessioncookies',
         },
         proxyUrl: {

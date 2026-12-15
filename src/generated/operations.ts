@@ -14,8 +14,6 @@ import type {
   AudioTranscribePostOutput,
   BingSerpGetInput,
   BingSerpGetOutput,
-  CaptchaSolvePostInput,
-  CaptchaSolvePostOutput,
   ChatousCheckSessionGetInput,
   ChatousCheckSessionGetOutput,
   ChatousDequeuePostInput,
@@ -249,11 +247,6 @@ export type Operations = {
   ) => Promise<AudioTranscribePostOutput>;
   /** Get Bing Search Results — Get Bing search results (title, URL, snippet) for a query, fetched through a real headless browser. */
   'bing-serp.get': (input: BingSerpGetInput, options?: CallOptions) => Promise<BingSerpGetOutput>;
-  /** CAPTCHA Solve — Solve one CAPTCHA (Turnstile, reCAPTCHA, hCaptcha, FunCaptcha, DataDome, Cloudflare challenge, CaptchaFox, PerimeterX, Aliyun slider, or image) through the configured provider chain and return its token, cookies, or click coordinates. */
-  'captcha-solve.post': (
-    input: CaptchaSolvePostInput,
-    options?: CallOptions,
-  ) => Promise<CaptchaSolvePostOutput>;
   /** Chatous Check Session — Check whether your Chatous connect.sid session cookie is still accepted. Returns Chatous's own verdict (0 authenticated, 1111 anonymous or expired) so an expired session is reported as data rather than as a failure. */
   'chatous-check-session.get': (
     input: ChatousCheckSessionGetInput,
@@ -374,7 +367,7 @@ export type Operations = {
     input: DetectTechStackPostInput,
     options?: CallOptions,
   ) => Promise<DetectTechStackPostOutput>;
-  /** Get DuckDuckGo Search Results — Get DuckDuckGo search results (title, URL, snippet) for a query, fetched through a real headless browser. */
+  /** Get DuckDuckGo Search Results — Get DuckDuckGo search results (title, URL, snippet) for a query, read from DuckDuckGo's own HTML results pages. */
   'duckduckgo-search.get': (
     input: DuckduckgoSearchGetInput,
     options?: CallOptions,
@@ -514,7 +507,7 @@ export type Operations = {
     input: GoogleSearchPostInput,
     options?: CallOptions,
   ) => Promise<GoogleSearchPostOutput>;
-  /** Get Google Search Results — Get Google search results (title, URL, snippet) for a query, fetched through a real headless browser. */
+  /** Get Google Search Results — Get Google search results (title, URL, snippet) for a query, fetched from Google itself through a real browser session. */
   'google-serp.get': (
     input: GoogleSerpGetInput,
     options?: CallOptions,
@@ -554,17 +547,17 @@ export type Operations = {
     input: InstagramGetPostInfoPostInput,
     options?: CallOptions,
   ) => Promise<InstagramGetPostInfoPostOutput>;
-  /** Instagram Get User By Id — Resolve an Instagram profile from a numeric user id, no login. Anonymous returns identity (username, profile picture) — see detailLevel. */
+  /** Instagram Get User By Id — Resolve an Instagram profile from a numeric user id, no login. Anonymous returns identity (username, profile picture) — see detailLevel. Since 2026-12 Instagram refuses every logged-out lookup by id: the call then answers FORBIDDEN (403, not billed); use instagram-get-user-profile with the username. */
   'instagram-get-user-by-id.post': (
     input: InstagramGetUserByIdPostInput,
     options?: CallOptions,
   ) => Promise<InstagramGetUserByIdPostOutput>;
-  /** Instagram Get User Posts — Get a user's recent posts with engagement metrics. Rate-limited — use proxy rotation for bulk. No auth needed. */
+  /** Instagram Get User Posts — Get a user's recent posts. With username: the 12 newest from the public profile page, no auth, no counts. Without username (or with maxId) Instagram's logged-out feed by id is closed since 2026-12: such a call answers FORBIDDEN (403, not billed). */
   'instagram-get-user-posts.post': (
     input: InstagramGetUserPostsPostInput,
     options?: CallOptions,
   ) => Promise<InstagramGetUserPostsPostOutput>;
-  /** Instagram Get User Profile — Get full Instagram user profile (bio, stats, verified, business status). Works for public profiles without auth. */
+  /** Instagram Get User Profile — Get an Instagram user profile (id, bio, follower stats, verified, private) from the public profile page. No auth needed. */
   'instagram-get-user-profile.post': (
     input: InstagramGetUserProfilePostInput,
     options?: CallOptions,
@@ -807,12 +800,6 @@ export function buildOperations(client: UpAPI): Operations {
       ),
     'bing-serp.get': (input, options) =>
       client.call<BingSerpGetOutput, BingSerpGetInput>('bing-serp.get', input, options),
-    'captcha-solve.post': (input, options) =>
-      client.call<CaptchaSolvePostOutput, CaptchaSolvePostInput>(
-        'captcha-solve.post',
-        input,
-        options,
-      ),
     'chatous-check-session.get': (input, options) =>
       client.call<ChatousCheckSessionGetOutput, ChatousCheckSessionGetInput>(
         'chatous-check-session.get',

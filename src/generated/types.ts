@@ -152,147 +152,6 @@ export interface BingSerpGetOutput {
   fetchedAt: string;
 }
 
-// ── captcha-solve.post ──────────────────────────────────────────────────
-
-export interface CaptchaSolvePostInput {
-  /**
-   * Widget type; the first three are Stealth's own names
-   */
-  type:
-    | 'turnstile'
-    | 'turnstile_headful'
-    | 'recaptcha-v2'
-    | 'recaptcha-v3'
-    | 'hcaptcha'
-    | 'funcaptcha'
-    | 'funcaptcha_vlm'
-    | 'image'
-    | 'datadome_slider'
-    | 'cloudflare_challenge'
-    | 'captchafox'
-    | 'perimeterx'
-    | 'aliyun_slider'
-    | 'tiktok_slide';
-  /**
-   * data-sitekey (FunCaptcha: the public key)
-   */
-  siteKey?: string | null;
-  /**
-   * URL of the page showing the widget
-   */
-  pageUrl?: string | null;
-  /**
-   * reCAPTCHA v3 action (required) or Turnstile data-action
-   */
-  action?: string | null;
-  /**
-   * Turnstile data-cdata
-   */
-  cdata?: string | null;
-  /**
-   * reCAPTCHA Enterprise tasks
-   */
-  enterprise?: boolean;
-  /**
-   * reCAPTCHA v2 without a checkbox
-   */
-  invisible?: boolean;
-  /**
-   * Arkose API subdomain when the site uses its own
-   */
-  funcaptchaSubdomain?: string | null;
-  /**
-   * type=image or funcaptcha_vlm: the PNG/JPEG, base64
-   */
-  imageBase64?: string | null;
-  /**
-   * type=funcaptcha_vlm: the challenge instruction text
-   */
-  instruction?: string | null;
-  /**
-   * type=funcaptcha_vlm: image width in px
-   */
-  imgWidth?: number | null;
-  /**
-   * type=funcaptcha_vlm: image height in px
-   */
-  imgHeight?: number | null;
-  /**
-   * type=datadome_slider: the captcha-delivery.com URL
-   */
-  captchaUrl?: string | null;
-  /**
-   * type=datadome_slider: the UA that hit the wall (DataDome checks coherence)
-   */
-  userAgent?: string | null;
-  /**
-   * type=turnstile_headful/datadome_slider/cloudflare_challenge/captchafox/perimeterx: proxy for the solve (IP-bound tokens require the caller's exit)
-   */
-  proxyUrl?: string | null;
-  /**
-   * type=turnstile_headful: pre-token page interaction steps. Each dict: {"fill": "selector", "value": "text"} or {"click": "selector", "textMatch": "button text"} or {"wait": "turnstile"}
-   */
-  steps?: Array<Record<string, unknown>> | null;
-}
-
-export interface CaptchaSolvePostOutput {
-  type:
-    | 'turnstile'
-    | 'turnstile_headful'
-    | 'recaptcha-v2'
-    | 'recaptcha-v3'
-    | 'hcaptcha'
-    | 'funcaptcha'
-    | 'funcaptcha_vlm'
-    | 'image'
-    | 'datadome_slider'
-    | 'cloudflare_challenge'
-    | 'captchafox'
-    | 'perimeterx'
-    | 'aliyun_slider'
-    | 'tiktok_slide';
-  /**
-   * The response token (type=image: the recognised text; type=datadome_slider: the datadome cookie value)
-   */
-  token?: string;
-  /**
-   * Time the provider took
-   */
-  solveMs: number;
-  /**
-   * type=funcaptcha_vlm: x coordinate to click
-   */
-  clickX?: number | null;
-  /**
-   * type=funcaptcha_vlm: y coordinate to click
-   */
-  clickY?: number | null;
-  /**
-   * type=funcaptcha_vlm: button action (submit/right_arrow/left_arrow)
-   */
-  action?: string | null;
-  /**
-   * type=funcaptcha_vlm: VLM reasoning for the choice
-   */
-  reasoning?: string | null;
-  /**
-   * type=cloudflare_challenge/perimeterx: cookies earned by the solve ({name, value} list; replay from the same exit IP + userAgent)
-   */
-  cookies?: Array<Record<string, string>> | null;
-  /**
-   * type=cloudflare_challenge: the browser UA that earned the clearance (the caller MUST replay it; cf_clearance is UA-bound)
-   */
-  solveUserAgent?: string | null;
-  /**
-   * type=aliyun_slider: True if the slider was solved
-   */
-  solved?: boolean | null;
-  /**
-   * type=tiktok_slide: x pixel offset of the gap
-   */
-  gapX?: number | null;
-}
-
 // ── chatous-check-session.get ───────────────────────────────────────────
 
 export interface ChatousCheckSessionGetInput {
@@ -1242,21 +1101,23 @@ export interface DuckduckgoSearchGetInput {
    */
   limit?: number;
   /**
-   * Safe-search level; invalid values are rejected by the gateway
+   * Safe-search level; invalid values are rejected
    */
   safeSearch?: 'strict' | 'moderate' | 'off';
+}
+
+export interface DuckduckgoSearchGetOutputResultItem {
+  position: number;
+  title: string;
+  url: string;
+  displayUrl: string;
+  snippet: string;
 }
 
 export interface DuckduckgoSearchGetOutput {
   query: string;
   totalCount: number;
-  results: Array<{
-    position: number;
-    title: string;
-    url: string;
-    displayUrl: string;
-    snippet: string;
-  }>;
+  results: Array<DuckduckgoSearchGetOutputResultItem>;
   fetchedAt: string;
   engine: 'duckduckgo-html';
   elapsedMs: number;
@@ -3277,16 +3138,18 @@ export interface GoogleSerpGetInput {
   language?: string;
 }
 
+export interface GoogleSerpGetOutputResultItem {
+  position: number;
+  title: string;
+  url: string;
+  displayUrl: string;
+  snippet: string;
+}
+
 export interface GoogleSerpGetOutput {
   query: string;
   totalCount: number;
-  results: Array<{
-    position: number;
-    title: string;
-    url: string;
-    displayUrl: string;
-    snippet: string;
-  }>;
+  results: Array<GoogleSerpGetOutputResultItem>;
   fetchedAt: string;
 }
 
@@ -3703,15 +3566,19 @@ export interface InstagramGetUserByIdPostOutput {
 
 export interface InstagramGetUserPostsPostInput {
   /**
-   * Instagram user PK (numeric ID, from get-user-profile)
+   * Instagram user PK (numeric ID, from get-user-profile). Pass username too: a logged-out read by id alone is refused by Instagram (FORBIDDEN, not billed).
    */
   userId: string;
+  /**
+   * This account's handle: the first page then comes from the public profile page, no session (12 newest posts, no counts, no paging).
+   */
+  username?: string | null;
   /**
    * Posts per page (max 33)
    */
   count?: number;
   /**
-   * Pagination cursor (next_max_id from previous call)
+   * Pagination cursor (next_max_id from previous call). Paging reads the feed by id, which Instagram refuses to a logged-out caller (FORBIDDEN, not billed).
    */
   maxId?: string | null;
   /**
@@ -3729,8 +3596,8 @@ export interface InstagramGetUserPostsPostOutputPostItem {
   shortcode: string;
   postUrl: string;
   caption?: string;
-  likeCount?: number;
-  commentCount?: number;
+  likeCount?: number | null;
+  commentCount?: number | null;
   mediaType?: number;
   takenAt?: number;
 }
@@ -3757,7 +3624,7 @@ export interface InstagramGetUserProfilePostInput {
    */
   proxyUrl?: string | null;
   /**
-   * JSON-serialized dict of web session cookies (sessionid, csrftoken, etc.) for authenticated reads. When absent the read is unauthenticated.
+   * Ignored: the profile is read with no session.
    */
   sessionCookies?: string | null;
 }
@@ -3767,15 +3634,15 @@ export interface InstagramGetUserProfilePostOutput {
   username: string;
   fullName: string;
   biography: string;
-  isPrivate: boolean;
+  isPrivate?: boolean | null;
   isVerified: boolean;
-  isBusinessAccount: boolean;
+  isBusinessAccount?: boolean | null;
   profilePicUrl?: string | null;
   externalUrl?: string | null;
   categoryName?: string | null;
-  followers: number;
-  following: number;
-  postCount: number;
+  followers?: number | null;
+  following?: number | null;
+  postCount?: number | null;
   instagramId: string;
   fetchedAt: string;
   elapsedMs: number;
@@ -4037,7 +3904,7 @@ export interface LinkedinProfileSearchPostInput {
    */
   maxResults?: number;
   /**
-   * Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var.
+   * Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var, then to a pooled exit; never sent direct.
    */
   proxyUrl?: string | null;
 }
@@ -4307,7 +4174,7 @@ export interface RedditGetTrendingGetInput {
    */
   after?: string | null;
   /**
-   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
+   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
    */
   sessionCookies?: string | null;
   /**
@@ -4486,7 +4353,7 @@ export interface RedditScrapePostGetInput {
    */
   commentDepth?: number;
   /**
-   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
+   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
    */
   sessionCookies?: string | null;
   /**
@@ -4557,7 +4424,7 @@ export interface RedditSearchPostsGetInput {
    */
   after?: string | null;
   /**
-   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
+   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
    */
   sessionCookies?: string | null;
   /**
@@ -4600,7 +4467,7 @@ export interface RedditSubredditInfoGetInput {
    */
   subreddit: string;
   /**
-   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies returns a classified UPSTREAM_BLOCKED rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
+   * REQUIRED IN PRACTICE. Reddit account session cookies, as a JSON object or a '; '-delimited cookie header; the blob must contain reddit_session. Since 2026-07-30 Reddit blocks EVERY anonymous read surface, so a call without cookies that meets that wall is answered AUTH_REQUIRED (401) rather than data. Obtain the blob from reddit-login.post, or copy the reddit_session cookie out of a signed-in browser. A lead-gen account-pool row stores it nested at cookies->>'sessionCookies', not at the row's top level.
    */
   sessionCookies?: string | null;
   /**
