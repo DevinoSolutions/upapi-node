@@ -13294,7 +13294,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'linkedin_profile_search_post',
     name: 'LinkedIn Profile Search',
     description:
-      'Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Web-search backed — no login required.',
+      'Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required.',
     category: 'Search',
     tags: ['linkedin', 'search', 'profiles', 'lead-gen'],
     workerLanguage: 'python',
@@ -13340,7 +13340,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            'Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var, then to a pooled exit; never sent direct.',
+            "Your own proxy to route the web search through, used for every engine. Leave it out to use upAPI's.",
           title: 'Proxyurl',
         },
       },
@@ -17368,7 +17368,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'web_search_post',
     name: 'Web Search',
     description:
-      'Search the web and get structured results (titles, URLs, snippets). DuckDuckGo-backed — no browser, no CAPTCHA, fast.',
+      'Search the web and get structured results (titles, URLs, snippets). Asks DuckDuckGo first, then Yahoo and Brave if DuckDuckGo does not answer. No browser, fast.',
     category: 'Search',
     tags: ['search', 'web', 'duckduckgo', 'serp'],
     workerLanguage: 'python',

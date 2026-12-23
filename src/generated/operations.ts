@@ -587,7 +587,7 @@ export type Operations = {
     input: LinkedinJobsSearchGetInput,
     options?: CallOptions,
   ) => Promise<LinkedinJobsSearchGetOutput>;
-  /** LinkedIn Profile Search — Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Web-search backed — no login required. */
+  /** LinkedIn Profile Search — Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required. */
   'linkedin-profile-search.post': (
     input: LinkedinProfileSearchPostInput,
     options?: CallOptions,
@@ -702,7 +702,7 @@ export type Operations = {
     input: UpworkJobsSearchGetInput,
     options?: CallOptions,
   ) => Promise<UpworkJobsSearchGetOutput>;
-  /** Web Search — Search the web and get structured results (titles, URLs, snippets). DuckDuckGo-backed — no browser, no CAPTCHA, fast. */
+  /** Web Search — Search the web and get structured results (titles, URLs, snippets). Asks DuckDuckGo first, then Yahoo and Brave if DuckDuckGo does not answer. No browser, fast. */
   'web-search.post': (
     input: WebSearchPostInput,
     options?: CallOptions,

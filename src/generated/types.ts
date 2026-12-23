@@ -3904,7 +3904,7 @@ export interface LinkedinProfileSearchPostInput {
    */
   maxResults?: number;
   /**
-   * Residential exit to route the web search through (DDG blocks datacenter IPs). Falls back to the DDGS_PROXY env var, then to a pooled exit; never sent direct.
+   * Your own proxy to route the web search through, used for every engine. Leave it out to use upAPI's.
    */
   proxyUrl?: string | null;
 }
