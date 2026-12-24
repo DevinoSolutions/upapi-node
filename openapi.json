@@ -13189,7 +13189,7 @@
                   },
                   "sessionCookies": {
                     "default": null,
-                    "description": "The account's OWN session cookies (JSON string of {name: value}). When provided, an AUTHENTICATED probe detects UFAC self-suspension (/accounts/suspended/) that the public web_profile_info read CANNOT see — a suspended account's public profile stays fully visible; the 'Confirm you're human' wall is shown only to its own session (measured 2026-10-27, the inverse of the Reddit self-read shadowban blind spot). It MUST ride the account's OWN pinned exit (the caller enforces this) — never a non-own IP.",
+                    "description": "The account's OWN session cookies (JSON string of {name: value}). When provided, an AUTHENTICATED probe detects UFAC self-suspension (/accounts/suspended/) that the public profile read CANNOT see — a suspended account's public profile stays fully visible; the 'Confirm you're human' wall is shown only to its own session (measured 2026-10-27, the inverse of the Reddit self-read shadowban blind spot). It MUST ride the account's OWN pinned exit (the caller enforces this) — never a non-own IP.",
                     "title": "Sessioncookies",
                     "type": "string",
                     "nullable": true
@@ -13226,28 +13226,38 @@
                       "type": "boolean"
                     },
                     "isPrivate": {
+                      "default": null,
                       "title": "Isprivate",
-                      "type": "boolean"
+                      "type": "boolean",
+                      "nullable": true
                     },
                     "isVerified": {
                       "title": "Isverified",
                       "type": "boolean"
                     },
                     "isBusinessAccount": {
+                      "default": null,
                       "title": "Isbusinessaccount",
-                      "type": "boolean"
+                      "type": "boolean",
+                      "nullable": true
                     },
                     "followerCount": {
+                      "default": null,
                       "title": "Followercount",
-                      "type": "integer"
+                      "type": "integer",
+                      "nullable": true
                     },
                     "followingCount": {
+                      "default": null,
                       "title": "Followingcount",
-                      "type": "integer"
+                      "type": "integer",
+                      "nullable": true
                     },
                     "postCount": {
+                      "default": null,
                       "title": "Postcount",
-                      "type": "integer"
+                      "type": "integer",
+                      "nullable": true
                     },
                     "message": {
                       "title": "Message",
@@ -13329,12 +13339,7 @@
                     "username",
                     "accountActive",
                     "isSuspended",
-                    "isPrivate",
                     "isVerified",
-                    "isBusinessAccount",
-                    "followerCount",
-                    "followingCount",
-                    "postCount",
                     "message",
                     "fetchedAt",
                     "elapsedMs"
@@ -15753,7 +15758,7 @@
       "post": {
         "operationId": "linkedin_jobs_search_get",
         "summary": "Search LinkedIn Jobs",
-        "description": "Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required.",
+        "description": "Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. LinkedIn itself may add similar jobs that do not contain your keyword. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required.",
         "tags": ["Social Media", "linkedin", "jobs", "hiring", "recruiting", "search", "scraping"],
         "x-upapi-unit-weight": 6,
         "requestBody": {
@@ -16016,7 +16021,7 @@
       "post": {
         "operationId": "linkedin_profile_search_post",
         "summary": "LinkedIn Profile Search",
-        "description": "Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required.",
+        "description": "Find LinkedIn profiles by job title and location. Returns name, headline, profile URL and the matching text. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required.",
         "tags": ["Search", "linkedin", "search", "profiles", "lead-gen"],
         "x-upapi-unit-weight": 15,
         "requestBody": {
@@ -16103,9 +16108,21 @@
                           "linkedinPath": {
                             "title": "Linkedinpath",
                             "type": "string"
+                          },
+                          "snippet": {
+                            "description": "The text the search engine showed for this profile. It often holds the words that matched when the headline does not.",
+                            "title": "Snippet",
+                            "type": "string"
                           }
                         },
-                        "required": ["position", "name", "headline", "url", "linkedinPath"],
+                        "required": [
+                          "position",
+                          "name",
+                          "headline",
+                          "url",
+                          "linkedinPath",
+                          "snippet"
+                        ],
                         "title": "LinkedInProfile",
                         "type": "object"
                       },

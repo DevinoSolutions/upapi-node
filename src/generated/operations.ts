@@ -582,12 +582,12 @@ export type Operations = {
     input: LinkedinJobsDetailGetInput,
     options?: CallOptions,
   ) => Promise<LinkedinJobsDetailGetOutput>;
-  /** Search LinkedIn Jobs — Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required. */
+  /** Search LinkedIn Jobs — Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. LinkedIn itself may add similar jobs that do not contain your keyword. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required. */
   'linkedin-jobs-search.get': (
     input: LinkedinJobsSearchGetInput,
     options?: CallOptions,
   ) => Promise<LinkedinJobsSearchGetOutput>;
-  /** LinkedIn Profile Search — Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required. */
+  /** LinkedIn Profile Search — Find LinkedIn profiles by job title and location. Returns name, headline, profile URL and the matching text. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required. */
   'linkedin-profile-search.post': (
     input: LinkedinProfileSearchPostInput,
     options?: CallOptions,

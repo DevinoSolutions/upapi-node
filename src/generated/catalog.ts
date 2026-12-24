@@ -11104,7 +11104,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
           ],
           default: null,
           description:
-            "The account's OWN session cookies (JSON string of {name: value}). When provided, an AUTHENTICATED probe detects UFAC self-suspension (/accounts/suspended/) that the public web_profile_info read CANNOT see — a suspended account's public profile stays fully visible; the 'Confirm you're human' wall is shown only to its own session (measured 2026-10-27, the inverse of the Reddit self-read shadowban blind spot). It MUST ride the account's OWN pinned exit (the caller enforces this) — never a non-own IP.",
+            "The account's OWN session cookies (JSON string of {name: value}). When provided, an AUTHENTICATED probe detects UFAC self-suspension (/accounts/suspended/) that the public profile read CANNOT see — a suspended account's public profile stays fully visible; the 'Confirm you're human' wall is shown only to its own session (measured 2026-10-27, the inverse of the Reddit self-read shadowban blind spot). It MUST ride the account's OWN pinned exit (the caller enforces this) — never a non-own IP.",
           title: 'Sessioncookies',
         },
       },
@@ -11199,28 +11199,68 @@ export const OPERATIONS: readonly OperationMeta[] = [
           type: 'boolean',
         },
         isPrivate: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Isprivate',
-          type: 'boolean',
         },
         isVerified: {
           title: 'Isverified',
           type: 'boolean',
         },
         isBusinessAccount: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Isbusinessaccount',
-          type: 'boolean',
         },
         followerCount: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Followercount',
-          type: 'integer',
         },
         followingCount: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Followingcount',
-          type: 'integer',
         },
         postCount: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
           title: 'Postcount',
-          type: 'integer',
         },
         message: {
           title: 'Message',
@@ -11253,12 +11293,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
         'username',
         'accountActive',
         'isSuspended',
-        'isPrivate',
         'isVerified',
-        'isBusinessAccount',
-        'followerCount',
-        'followingCount',
-        'postCount',
         'message',
         'fetchedAt',
         'elapsedMs',
@@ -13066,7 +13101,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'linkedin_jobs_search_get',
     name: 'Search LinkedIn Jobs',
     description:
-      "Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required.",
+      "Search LinkedIn job postings by keyword and location. Returns title, company, location, posting date, salary hint and the job id you pass to linkedin-jobs-detail. LinkedIn itself may add similar jobs that do not contain your keyword. Reads LinkedIn's public guest surface — no LinkedIn account or cookie is required.",
     category: 'Social Media',
     tags: ['linkedin', 'jobs', 'hiring', 'recruiting', 'search', 'scraping'],
     workerLanguage: 'python',
@@ -13294,7 +13329,7 @@ export const OPERATIONS: readonly OperationMeta[] = [
     operationId: 'linkedin_profile_search_post',
     name: 'LinkedIn Profile Search',
     description:
-      'Find LinkedIn profiles by job title and location. Returns name, headline, and profile URL. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required.',
+      'Find LinkedIn profiles by job title and location. Returns name, headline, profile URL and the matching text. Found through a web search (DuckDuckGo, then Yahoo and Brave). No login required.',
     category: 'Search',
     tags: ['linkedin', 'search', 'profiles', 'lead-gen'],
     workerLanguage: 'python',
@@ -13372,8 +13407,14 @@ export const OPERATIONS: readonly OperationMeta[] = [
               title: 'Linkedinpath',
               type: 'string',
             },
+            snippet: {
+              description:
+                'The text the search engine showed for this profile. It often holds the words that matched when the headline does not.',
+              title: 'Snippet',
+              type: 'string',
+            },
           },
-          required: ['position', 'name', 'headline', 'url', 'linkedinPath'],
+          required: ['position', 'name', 'headline', 'url', 'linkedinPath', 'snippet'],
           title: 'LinkedInProfile',
           type: 'object',
         },
