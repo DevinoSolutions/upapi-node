@@ -3240,6 +3240,10 @@ export interface HtmlToPdfPostOutput {
    * Size of the DECODED PDF in bytes (the base64 string is ~4/3 of this).
    */
   bytes: number;
+  /**
+   * HTTP status the captured page answered with (e.g. 200). An error page or a bot check is captured like any other page, so with 403, 404 or 503 the PDF shows that page and not the content you wanted. Null when there was no HTTP answer, as with `html`.
+   */
+  httpStatus: number | null;
 }
 
 // ── image-ocr.post ──────────────────────────────────────────────────────
@@ -4017,9 +4021,21 @@ export interface PdfExtractTextPostOutput {
    */
   pageTexts: Array<string>;
   /**
+   * 1-based numbers of the extracted pages that hold no text. A scanned page is a picture and has none: render it to an image and read that with image-ocr.post
+   */
+  pagesWithoutText: Array<number>;
+  /**
+   * 1-based numbers of the pages that are damaged and could not be read; their entry in pageTexts is empty
+   */
+  unreadablePages: Array<number>;
+  /**
    * Detected tables; null unless `tables` was true
    */
   tables?: Array<PdfExtractTextPostOutputTable> | null;
+  /**
+   * True when the table search stopped before the last page, after 50 pages or 100 tables; null unless `tables` was true
+   */
+  tablesTruncated?: boolean | null;
   /**
    * True when output was cut at the 600000-character response cap
    */
@@ -4580,6 +4596,10 @@ export interface ScreenshotPostOutput {
    * URL of the page actually captured, after any redirects.
    */
   finalUrl: string;
+  /**
+   * HTTP status the captured page answered with (e.g. 200). An error page or a bot check is captured like any other page, so with 403, 404 or 503 the image shows that page and not the content you wanted. Null when there was no HTTP answer.
+   */
+  httpStatus: number | null;
 }
 
 // ── sitemap-parse.get ───────────────────────────────────────────────────

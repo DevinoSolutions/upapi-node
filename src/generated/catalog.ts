@@ -10907,8 +10907,20 @@ export const OPERATIONS: readonly OperationMeta[] = [
           exclusiveMinimum: 0,
           description: 'Size of the DECODED PDF in bytes (the base64 string is ~4/3 of this).',
         },
+        httpStatus: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          description:
+            'HTTP status the captured page answered with (e.g. 200). An error page or a bot check is captured like any other page, so with 403, 404 or 503 the PDF shows that page and not the content you wanted. Null when there was no HTTP answer, as with `html`.',
+        },
       },
-      required: ['bytes'],
+      required: ['bytes', 'httpStatus'],
       additionalProperties: false,
       $schema: 'http://json-schema.org/draft-07/schema#',
     },
@@ -13803,6 +13815,24 @@ export const OPERATIONS: readonly OperationMeta[] = [
           title: 'Pagetexts',
           type: 'array',
         },
+        pagesWithoutText: {
+          description:
+            '1-based numbers of the extracted pages that hold no text. A scanned page is a picture and has none: render it to an image and read that with image-ocr.post',
+          items: {
+            type: 'integer',
+          },
+          title: 'Pageswithouttext',
+          type: 'array',
+        },
+        unreadablePages: {
+          description:
+            '1-based numbers of the pages that are damaged and could not be read; their entry in pageTexts is empty',
+          items: {
+            type: 'integer',
+          },
+          title: 'Unreadablepages',
+          type: 'array',
+        },
         tables: {
           anyOf: [
             {
@@ -13819,13 +13849,35 @@ export const OPERATIONS: readonly OperationMeta[] = [
           description: 'Detected tables; null unless `tables` was true',
           title: 'Tables',
         },
+        tablesTruncated: {
+          anyOf: [
+            {
+              type: 'boolean',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          default: null,
+          description:
+            'True when the table search stopped before the last page, after 50 pages or 100 tables; null unless `tables` was true',
+          title: 'Tablestruncated',
+        },
         truncated: {
           description: 'True when output was cut at the 600000-character response cap',
           title: 'Truncated',
           type: 'boolean',
         },
       },
-      required: ['text', 'pages', 'extractedPages', 'pageTexts', 'truncated'],
+      required: [
+        'text',
+        'pages',
+        'extractedPages',
+        'pageTexts',
+        'pagesWithoutText',
+        'unreadablePages',
+        'truncated',
+      ],
       title: 'Output',
       type: 'object',
     },
@@ -15473,8 +15525,20 @@ export const OPERATIONS: readonly OperationMeta[] = [
           format: 'uri',
           description: 'URL of the page actually captured, after any redirects.',
         },
+        httpStatus: {
+          anyOf: [
+            {
+              type: 'integer',
+            },
+            {
+              type: 'null',
+            },
+          ],
+          description:
+            'HTTP status the captured page answered with (e.g. 200). An error page or a bot check is captured like any other page, so with 403, 404 or 503 the image shows that page and not the content you wanted. Null when there was no HTTP answer.',
+        },
       },
-      required: ['format', 'width', 'height', 'bytes', 'finalUrl'],
+      required: ['format', 'width', 'height', 'bytes', 'finalUrl', 'httpStatus'],
       additionalProperties: false,
       $schema: 'http://json-schema.org/draft-07/schema#',
     },
